@@ -16,7 +16,7 @@ const Proyecto7 = () => {
   const currentUrl = window.location.href;
   const navigate = useNavigate();
 
-  // Imágenes del proyecto 7
+  // GALERÍA DEL PROYECTO 7
   const imagenes = [
     "https://grupodimher.com/assets/images/property/gallery/682ead76e18401747889526.jpg",
     "https://grupodimher.com/assets/images/property/gallery/682ead77208321747889527.jpg",
@@ -33,69 +33,59 @@ const Proyecto7 = () => {
     "https://grupodimher.com/assets/images/property/gallery/682ead79ad5b31747889529.jpg",
   ];
 
+  const siguiente = () =>
+    setIndice((prev) => (prev + 1) % imagenes.length);
+
+  const anterior = () =>
+    setIndice((prev) => (prev - 1 + imagenes.length) % imagenes.length);
+
   const handleCopy = () => {
     navigator.clipboard.writeText(currentUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleVolver = () => {
-    navigate(-1);
-  };
-
-  const siguiente = () => {
-    setIndice((prev) => (prev + 1) % imagenes.length);
-  };
-
-  const anterior = () => {
-    setIndice((prev) => (prev - 1 + imagenes.length) % imagenes.length);
-  };
-
   return (
     <section className="proyecto-detalle">
-      {/* Volver */}
-      <button className="proyecto-volver" onClick={handleVolver}>
-        <FaArrowLeft /> Volver
-      </button>
 
-      {/* Banner con slider */}
-      <div className="proyecto-banner">
-        <div className="proyecto-badge">Detalles de propiedad</div>
+      {/* ======================
+          NUEVO HEADER — DISEÑO PROYECTO 1/5/6
+      ======================= */}
+      <div
+        className="nuevo-header-proyecto"
+        style={{
+          backgroundImage:
+            `url("https://grupodimher.com/assets/images/property/gallery/682ead79ad5b31747889529.jpg")`,
+        }}
+      >
+        <div className="overlay-header"></div>
 
-        <div className="galeria-container">
-          <button className="flecha izquierda" onClick={anterior}>‹</button>
-          <div className="imagen-principal">
-            <img
-              src={imagenes[indice]}
-              alt="Residencial Los Álamos"
-              className="proyecto-banner-img"
-            />
-          </div>
-          <button className="flecha derecha" onClick={siguiente}>›</button>
+        <h1 className="header-titulo">Residencial Los Álamos</h1>
+        <p className="header-ubicacion">Bonao</p>
 
-          {/* Miniaturas eliminadas */}
-        </div>
-
-        {/* Título */}
-        {indice === 0 && (
-          <div className="proyecto-banner-texto">
-            <h1>Residencial Los Alamos</h1>
-            <p>Bonao</p>
-          </div>
-        )}
+        <button className="header-btn" onClick={() => navigate("/contacto")}>
+          Estoy interesado
+        </button>
       </div>
 
-      {/* Información */}
+      {/* ======================
+          INFO DEL PROYECTO
+      ======================= */}
       <div className="proyecto-info-container">
-        <div className="proyecto-descripcion">
-          <h2>Detalles del Proyecto</h2>
-          <p>
-            Residencial Los Álamos es un proyecto diseñado para brindar
-            comodidad, seguridad y una vida moderna en una ubicación estratégica
-            de Bonao. Con espacios bien distribuidos y un entorno agradable, es
-            ideal para familias que buscan tranquilidad y estilo.
-          </p>
-        </div>
+<div className="proyecto-descripcion">
+  <h2>Detalles del Proyecto</h2>
+  <p>
+    Te presentamos Los Alamos Residences!
+  </p>
+  <p>
+    Exclusivo proyecto de solares con 342.24 mts2 en adelante, un diseño vanguardista y ubicación
+    privilegiada en un entorno natural incomparable.
+  </p>
+  <p>
+    Podrás disfrutar de amenidades como, estación de Combustibles, supermercado, Farmacias, Escuelas y mucho más !!
+  </p>
+</div>
+
 
         <div className="proyecto-caracteristicas">
           <h2>Características</h2>
@@ -108,23 +98,55 @@ const Proyecto7 = () => {
         </div>
       </div>
 
-      {/* Compartir */}
+      {/* ======================
+          SLIDER TIPO PROYECTO 1/5/6
+      ======================= */}
+      <div className="galeria-container">
+        <button className="flecha izquierda" onClick={anterior}>‹</button>
+
+        <div className="imagen-principal">
+          <img
+            src={imagenes[indice]}
+            className="proyecto-banner-img"
+            alt="Los Alamos"
+          />
+        </div>
+
+        <button className="flecha derecha" onClick={siguiente}>›</button>
+      </div>
+
+      {/* MOSAICO */}
+      <div className="mosaico-galeria">
+        {imagenes.map((img, i) => (
+          <img key={i} src={img} alt={`mini-${i}`} />
+        ))}
+      </div>
+
+      {/* ======================
+          COMPARTIR
+      ======================= */}
       <div className="blog1-share">
         <h3>Compartir ahora</h3>
+
         <div className="blog1-social-icons">
-          <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="facebook"><FaFacebookF /></a>
-          <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" target="_blank" rel="noopener noreferrer" className="instagram"><FaInstagram /></a>
-          <a href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" rel="noopener noreferrer" className="whatsapp"><FaWhatsapp /></a>
-          <a href="https://www.youtube.com/results?search_query=grupo+dimher" target="_blank" rel="noopener noreferrer" className="youtube"><FaYoutube /></a>
+          <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" className="facebook"><FaFacebookF /></a>
+          <a href="https://www.instagram.com/grupodimher" target="_blank" className="instagram"><FaInstagram /></a>
+          <a href="https://api.whatsapp.com/send/?phone=18098327894" target="_blank" className="whatsapp"><FaWhatsapp /></a>
+          <a href="https://youtube.com" target="_blank" className="youtube"><FaYoutube /></a>
         </div>
 
         <div className="blog1-copy-link-wrapper">
-          <input type="text" value={currentUrl} readOnly className="blog1-copy-input" />
+          <input type="text" readOnly value={currentUrl} className="blog1-copy-input" />
           <button className="blog1-copy-button" onClick={handleCopy}>
             {copied ? "¡Copiado!" : "Copiar"}
           </button>
         </div>
+
+        <button className="proyecto-volver" onClick={() => navigate(-1)}>
+          <FaArrowLeft /> Volver
+        </button>
       </div>
+
     </section>
   );
 };

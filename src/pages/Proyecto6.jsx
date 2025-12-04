@@ -13,18 +13,17 @@ import { useNavigate } from "react-router-dom";
 const Proyecto6 = () => {
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+  const [imagenActual, setImagenActual] = useState(0);
 
   const currentUrl = window.location.href;
 
-  // Imagen principal y carrusel
+  // Imágenes del slider
   const imagenes = [
     "https://grupodimher.com/assets/images/property/gallery/682eb643ae3e61747891779.jpeg",
     "https://grupodimher.com/assets/images/property/gallery/682eb643376161747891779.jpg",
     "https://grupodimher.com/assets/images/property/gallery/682eb6436294a1747891779.jpg",
     "https://grupodimher.com/assets/images/property/gallery/682eb6438841c1747891779.jpeg",
   ];
-
-  const [imagenActual, setImagenActual] = useState(0);
 
   const moverImagen = (direccion) => {
     setImagenActual((prev) => {
@@ -41,65 +40,47 @@ const Proyecto6 = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleVolver = () => {
-    navigate(-1);
-  };
-
   return (
     <section className="proyecto-detalle">
-      {/* Botón Volver */}
-      <button className="proyecto-volver" onClick={handleVolver}>
-        <FaArrowLeft /> Volver
-      </button>
 
-      {/* Banner con slider */}
-      <div className="proyecto-banner">
-        <div className="proyecto-badge">Detalles de Propiedad</div>
+      {/* ==========================
+          HEADER — IGUAL AL PROYECTO 1/5
+      ========================== */}
+      <div
+        className="nuevo-header-proyecto"
+        style={{
+          backgroundImage: `url("https://grupodimher.com/assets/images/property/gallery/682eb643ae3e61747891779.jpeg")`,
+        }}
+      >
+        <div className="overlay-header"></div>
 
-        {/* GALERÍA */}
-        <div className="galeria-container">
-          <button
-            className="flecha izquierda"
-            onClick={() => moverImagen(-1)}
-          >
-            ‹
-          </button>
+        <h1 className="header-titulo">Residencial Don Bumba</h1>
+        <p className="header-ubicacion">Bonao</p>
 
-          <div className="imagen-principal">
-            <img
-              src={imagenes[imagenActual]}
-              alt={`Proyecto 6 - Imagen ${imagenActual + 1}`}
-            />
-          </div>
-
-          <button
-            className="flecha derecha"
-            onClick={() => moverImagen(1)}
-          >
-            ›
-          </button>
-
-          {/* Miniaturas eliminadas */}
-        </div>
-
-        {/* Titulo solo en la primera imagen */}
-        {imagenActual === 0 && (
-          <div className="proyecto-banner-texto">
-            <h1>Residencial Don Bumba</h1>
-            <p>Bonao</p>
-          </div>
-        )}
+        <button className="header-btn" onClick={() => navigate("/contacto")}>
+          Estoy interesado
+        </button>
       </div>
 
-      {/* Información */}
+      {/* ==========================
+          INFORMACIÓN DEL PROYECTO
+      ========================== */}
       <div className="proyecto-info-container">
-        <div className="proyecto-descripcion">
-          <h2>Descripción</h2>
-          <p>
-            Residencial Don Bumba está ubicado en Bonao y ofrece espacios modernos,
-            accesibles y creados para brindar comodidad a toda la familia.
-          </p>
-        </div>
+
+<div className="proyecto-descripcion"> 
+  <h2>Bonao, Residencial Don Bumba</h2>
+  <p>
+    ¡VIVE MODERNO EN RESIDENCIAL DON BUMBA!
+    <br /><br />
+    Disfruta de un estilo de vida cómodo y contemporáneo en estas elegantes viviendas de dos niveles:
+    <br /><br />
+    * Diseño moderno y funcional<br />
+    * 260 mts2 construcción<br />
+    * 160 mts2 terreno<br />
+    * Título definitivo para financiamiento
+  </p>
+</div>
+
 
         <div className="proyecto-caracteristicas">
           <h2>Características</h2>
@@ -110,11 +91,45 @@ const Proyecto6 = () => {
             <li><MapPin className="icono" /> Ubicado en Bonao</li>
           </ul>
         </div>
+
       </div>
 
-      {/* Compartir */}
+      {/* ==========================
+          SLIDER IGUAL AL PROYECTO 1/5
+      ========================== */}
+      <div className="galeria-container">
+
+        <button className="flecha izquierda" onClick={() => moverImagen(-1)}>
+          ‹
+        </button>
+
+        <div className="imagen-principal">
+          <img
+            src={imagenes[imagenActual]}
+            alt={`Proyecto 6 - Imagen ${imagenActual + 1}`}
+            className="proyecto-banner-img"
+          />
+        </div>
+
+        <button className="flecha derecha" onClick={() => moverImagen(1)}>
+          ›
+        </button>
+
+      </div>
+
+      {/* MOSAICO */}
+      <div className="mosaico-galeria">
+        {imagenes.map((img, i) => (
+          <img key={i} src={img} alt={`foto-${i}`} />
+        ))}
+      </div>
+
+      {/* ==========================
+          COMPARTIR / VOLVER
+      ========================== */}
       <div className="blog1-share">
         <h3>Compartir ahora</h3>
+
         <div className="blog1-social-icons">
           <a href="https://facebook.com" target="_blank" className="facebook"><FaFacebookF /></a>
           <a href="https://instagram.com" target="_blank" className="instagram"><FaInstagram /></a>
@@ -123,12 +138,17 @@ const Proyecto6 = () => {
         </div>
 
         <div className="blog1-copy-link-wrapper">
-          <input type="text" value={currentUrl} readOnly className="blog1-copy-input" />
+          <input type="text" readOnly value={currentUrl} className="blog1-copy-input" />
           <button className="blog1-copy-button" onClick={handleCopy}>
             {copied ? "¡Copiado!" : "Copiar"}
           </button>
         </div>
+
+        <button className="proyecto-volver" onClick={() => navigate(-1)}>
+          <FaArrowLeft /> Volver
+        </button>
       </div>
+
     </section>
   );
 };

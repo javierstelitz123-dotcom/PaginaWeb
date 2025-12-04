@@ -62,15 +62,21 @@ const Proyecto2 = () => {
     {/* Información del proyecto */}
     <div className="proyecto-info-container">
       <div className="proyecto-descripcion">
-        <h2>Descripción de Propiedad</h2>
-        <p>
-          Este hermoso residencial combina la elegancia moderna con la
-          tranquilidad de la zona.
-        </p>
-        <p>
-          Ubicado en <span className="ubicacion-inline">📍 Bonao</span>.
-        </p>
-      </div>
+  <h2>Descripción de Propiedad</h2>
+  <p>
+    Residencial Doña Amalia 2 – Un espacio donde cada día comienza con paz y armonía.
+  </p>
+  <p>
+    Aquí, el aire se siente más fresco, las calles invitan a caminar y cada rincón inspira a construir momentos inolvidables. Un entorno pensado para disfrutar en familia, conectar con la naturaleza y vivir con tranquilidad.
+  </p>
+  <p>
+    DIMHER, donde tu inversión y familia está segura.
+  </p>
+  <p>
+    Ubicado en <span className="ubicacion-inline">📍 Bonao</span>.
+  </p>
+</div>
+
 
       <div className="proyecto-caracteristicas">
         <h2>Características</h2>

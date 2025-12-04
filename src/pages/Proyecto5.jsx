@@ -4,7 +4,7 @@ import { MapPin, Home, Ruler, Building2 } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
-  // Importar imágenes locales
+// Imágenes locales
 import imagen6 from "../assets/imagen6.jpg";
 import imag7 from "../assets/imag7.jpg";
 import img1 from "../assets/img1.jpg";
@@ -15,27 +15,14 @@ import img5 from "../assets/img5.jpg";
 import img8 from "../assets/img8.jpg";
 import img9 from "../assets/img9.jpg";
 
-
 const Proyecto5 = () => {
   const [copied, setCopied] = useState(false);
   const [imagenActual, setImagenActual] = useState(0);
   const navigate = useNavigate();
-
   const currentUrl = window.location.href;
 
-  // Lista de imágenes del proyecto
-const imagenes = [
-  imagen6,
-  imag7,
-  img1,
-  img2,
-  img3,
-  img4,
-  img5,
-  img8,
-  img9
-];
-
+  // Imágenes del slider
+  const imagenes = [imagen6, imag7, img1, img2, img3, img4, img5, img8, img9];
 
   const handleCopy = () => {
     navigator.clipboard.writeText(currentUrl);
@@ -43,51 +30,44 @@ const imagenes = [
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleVolver = () => {
-    navigate(-1);
+  const moverImagen = (direccion) => {
+    setImagenActual((prev) => {
+      const nueva = prev + direccion;
+      if (nueva < 0) return imagenes.length - 1;
+      if (nueva >= imagenes.length) return 0;
+      return nueva;
+    });
   };
 
-  const siguienteImagen = () => {
-    setImagenActual((prev) => (prev + 1) % imagenes.length);
-  };
-
-  const anteriorImagen = () => {
-    setImagenActual((prev) => (prev - 1 + imagenes.length) % imagenes.length);
-  };
+  const handleVolver = () => navigate(-1);
 
   return (
     <section className="proyecto-detalle">
-      {/* Botón Volver */}
-      <button className="proyecto-volver" onClick={handleVolver}>
-        <FaArrowLeft /> Volver
-      </button>
 
-      {/* Banner / Slider */}
-      <div className="proyecto-banner">
-        <div className="proyecto-badge">Detalles de propiedad</div>
+      {/* ==========================
+          NUEVO HEADER (Estilo Proyecto 1)
+      ========================== */}
+      <div
+        className="nuevo-header-proyecto"
+        style={{
+          backgroundImage: `url("http://localhost:3000/static/media/imagen6.6537134f4d778a8758df.jpg")`
+        }}
+      >
+        <div className="overlay-header"></div>
 
-        <div className="galeria-container">
-          <button className="flecha izquierda" onClick={anteriorImagen}>&lt;</button>
-          <div className="imagen-principal">
-            <img
-              src={imagenes[imagenActual]}
-              alt={`Vista ${imagenActual + 1}`}
-              className="proyecto-banner-img"
-            />
-          </div>
-          <button className="flecha derecha" onClick={siguienteImagen}>&gt;</button>
-        </div>
+        <h1 className="header-titulo">Residencial Dimher</h1>
+        <p className="header-ubicacion">Bonao</p>
 
-        {/* Miniaturas eliminadas */}
-
-        <div className="proyecto-banner-texto">
-          <h1>Residencial Dimher</h1>
-          <p>Bonao</p>
-        </div>
+        <button className="header-btn" onClick={() => navigate("/contacto")}>
+          Estoy interesado
+        </button>
       </div>
 
-      {/* Información */}
+      {/* ==========================
+          INFORMACIÓN PROYECTO
+      ========================== */}
       <div className="proyecto-info-container">
+        
         <div className="proyecto-descripcion">
           <h2>Descripción del Proyecto</h2>
           <p>
@@ -107,9 +87,37 @@ const imagenes = [
         </div>
       </div>
 
-      {/* Compartir */}
+      {/* ==========================
+          SLIDER - IGUAL AL DEL PROYECTO 1
+      ========================== */}
+      <div className="galeria-container">
+
+        <button className="flecha izquierda" onClick={() => moverImagen(-1)}>‹</button>
+
+        <div className="imagen-principal">
+          <img
+            src={imagenes[imagenActual]}
+            alt="Imagen del proyecto"
+            className="proyecto-banner-img"
+          />
+        </div>
+
+        <button className="flecha derecha" onClick={() => moverImagen(1)}>›</button>
+      </div>
+
+      {/* MOSAICO DE IMÁGENES */}
+      <div className="mosaico-galeria">
+        {imagenes.map((img, i) => (
+          <img key={i} src={img} alt={`foto-${i}`} />
+        ))}
+      </div>
+
+      {/* ==========================
+          COMPARTIR / VOLVER
+      ========================== */}
       <div className="blog1-share">
         <h3>Compartir ahora</h3>
+
         <div className="blog1-social-icons">
           <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="facebook"><FaFacebookF /></a>
           <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" target="_blank" rel="noopener noreferrer" className="instagram"><FaInstagram /></a>
@@ -123,7 +131,12 @@ const imagenes = [
             {copied ? "¡Copiado!" : "Copiar"}
           </button>
         </div>
+
+        <button className="proyecto-volver" onClick={handleVolver}>
+          <FaArrowLeft /> Volver
+        </button>
       </div>
+
     </section>
   );
 };

@@ -60,15 +60,15 @@ const Proyecto3 = () => {
 
       {/* ===== INFO ===== */}
       <div className="proyecto-info-container">
-        <div className="proyecto-descripcion">
-          <h2>Descripción</h2>
-          <p>
-            El Residencial Palma Real es un proyecto moderno que combina elegancia,
-            comodidad y accesibilidad en una de las zonas de mayor crecimiento de La Vega.
-            Diseñado para quienes buscan una vivienda funcional en un ambiente seguro
-            y familiar.
-          </p>
-        </div>
+<div className="proyecto-descripcion"> 
+  <h2>Descripción</h2>
+  <p>
+    Proyecto Don Soto: un espacio pensado para el bienestar y la calidad de vida.
+    Cada detalle refleja nuestra pasión por el desarrollo inmobiliario de excelencia.
+    Bienvenidos a una nueva forma de vivir.
+  </p>
+</div>
+
 
         <div className="proyecto-caracteristicas">
           <h2>Características</h2>

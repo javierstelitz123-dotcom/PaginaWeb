@@ -7,8 +7,6 @@ import {
   FaWhatsapp,
   FaYoutube,
   FaArrowLeft,
-  FaChevronLeft,
-  FaChevronRight,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
@@ -17,17 +15,15 @@ const Proyecto4 = () => {
   const currentUrl = window.location.href;
   const navigate = useNavigate();
 
-  // Imagen principal del Proyecto 4
-  const imagenPrincipal =
+  /* 🔥 Imagen que tú pediste como fondo del header */
+  const imagenHeader =
     "https://novaris.grupodimher.com/documentos/empresas/877/pr8/FEP76RK2EQ6X2A8AQ4YRFW8F87537XQDY6P3T0P6NS121EVP8R6TLJZQML6T.jpg";
 
-  // Carrusel de imágenes
   const imagenes = [
-    imagenPrincipal,
+    imagenHeader,
     "https://tse2.mm.bing.net/th/id/OIP._DJzIcx2O5G7e9XqTiBkbwHaHa?pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3",
     "https://tse3.mm.bing.net/th/id/OIP.6nzd8m9NMe61U9ROWLAriQHaHa?pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3",
     "https://hnrealtygrouprd.com/wp-content/uploads/2022/03/A_1-Photo.jpg",
-    
   ];
 
   const [imagenActual, setImagenActual] = useState(0);
@@ -51,125 +47,88 @@ const Proyecto4 = () => {
 
   return (
     <section className="proyecto-detalle">
-      {/* Botón Volver */}
-      <button className="proyecto-volver" onClick={handleVolver}>
-        <FaArrowLeft />
-        Volver
-      </button>
 
-      {/* Banner + Slider */}
-      <div className="proyecto-banner">
-        <div className="proyecto-badge">Detalles de propiedad</div>
+      {/* ===== HEADER IGUAL PROYECTO 3 ===== */}
+      <div
+        className="nuevo-header-proyecto"
+        style={{ backgroundImage: `url(${imagenHeader})` }}
+      >
+        <div className="overlay-header"></div>
 
-        <div className="galeria-container">
-          {/* Flecha izquierda */}
-          <button className="flecha izquierda" onClick={() => moverImagen(-1)}>
-            <FaChevronLeft />
-          </button>
+        <h1 className="header-titulo">Residencial Doña Amalia</h1>
+        <p className="header-ubicacion">Bonao</p>
 
-          {/* Imagen principal */}
-          <div className="imagen-principal">
-            <img
-              src={imagenes[imagenActual]}
-              alt="Residencial Doña Amalia"
-              className="proyecto-banner-img"
-            />
-          </div>
-
-          {/* Flecha derecha */}
-          <button className="flecha derecha" onClick={() => moverImagen(1)}>
-            <FaChevronRight />
-          </button>
-
-          {/* Miniaturas eliminadas */}
-        </div>
-
-        {/* TÍTULO SOLO EN LA PRIMERA IMAGEN */}
-        {imagenActual === 0 && (
-          <div className="proyecto-banner-texto">
-            <h1>Residencial Doña Amalia</h1>
-            <p>Bonao</p>
-          </div>
-        )}
+        <button className="header-btn" onClick={() => navigate("/contacto")}>
+          Estoy interesado
+        </button>
       </div>
 
-      {/* Información */}
+      {/* ===== INFO ===== */}
       <div className="proyecto-info-container">
         <div className="proyecto-descripcion">
-          <h2>Detalles del Proyecto</h2>
+          <h2>Descripción</h2>
           <p>
             El Residencial Doña Amalia ofrece una combinación de elegancia,
             confort y seguridad en una ubicación privilegiada en Bonao. Diseñado
-            para brindar una vida moderna y práctica, este proyecto cuenta con
-            amplios espacios, áreas verdes y un ambiente familiar ideal.
+            para brindar una vida moderna y práctica, con amplios espacios y un
+            ambiente familiar ideal.
           </p>
         </div>
 
         <div className="proyecto-caracteristicas">
           <h2>Características</h2>
           <ul>
-            <li>
-              <Home className="icono" /> Apartamentos modernos con acabados de primera
-            </li>
-            <li>
-              <Ruler className="icono" /> Distribuciones cómodas y funcionales
-            </li>
-            <li>
-              <Building2 className="icono" /> Parqueo privado y áreas sociales
-            </li>
-            <li>
-              <MapPin className="icono" /> Ubicado estratégicamente en Bonao
-            </li>
+            <li><Home className="icono" /> Apartamentos modernos</li>
+            <li><Ruler className="icono" /> Distribuciones funcionales</li>
+            <li><Building2 className="icono" /> Parqueo privado</li>
+            <li><MapPin className="icono" /> Ubicación estratégica</li>
           </ul>
         </div>
       </div>
 
-      {/* Compartir */}
+      {/* ===== CARRUSEL ===== */}
+      <div className="galeria-container">
+        <button className="flecha izquierda" onClick={() => moverImagen(-1)}>‹</button>
+
+        <div className="imagen-principal">
+          <img
+            src={imagenes[imagenActual]}
+            alt="Imagen del proyecto"
+            className="proyecto-banner-img"
+          />
+        </div>
+
+        <button className="flecha derecha" onClick={() => moverImagen(1)}>›</button>
+      </div>
+
+      {/* ===== MOSAICO ===== */}
+      <div className="mosaico-galeria">
+        {imagenes.map((img, index) => (
+          <img key={index} src={img} alt={`foto-${index}`} />
+        ))}
+      </div>
+
+      {/* ===== COMPARTIR ===== */}
       <div className="blog1-share">
         <h3>Compartir ahora</h3>
 
         <div className="blog1-social-icons">
-          <a
-            href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="facebook"
-          >
-            <FaFacebookF />
-          </a>
-          <a
-            href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg=="
-            target="_blank"
-            rel="noopener noreferrer"
-            className="instagram"
-          >
-            <FaInstagram />
-          </a>
-          <a
-            href="https://api.whatsapp.com/send/?phone=18098327894"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whatsapp"
-          >
-            <FaWhatsapp />
-          </a>
-          <a
-            href="https://www.youtube.com/results?search_query=grupo+dimher"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="youtube"
-          >
-            <FaYoutube />
-          </a>
+          <a href="#" className="facebook"><FaFacebookF /></a>
+          <a href="#" className="instagram"><FaInstagram /></a>
+          <a href="#" className="whatsapp"><FaWhatsapp /></a>
+          <a href="#" className="youtube"><FaYoutube /></a>
         </div>
 
-        {/* Copiar link */}
         <div className="blog1-copy-link-wrapper">
           <input type="text" value={currentUrl} readOnly className="blog1-copy-input" />
           <button className="blog1-copy-button" onClick={handleCopy}>
             {copied ? "¡Copiado!" : "Copiar"}
           </button>
         </div>
+
+        <button className="proyecto-volver" onClick={handleVolver}>
+          <FaArrowLeft /> Volver
+        </button>
       </div>
     </section>
   );

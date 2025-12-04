@@ -79,7 +79,7 @@ const Confianza = () => {
 
         {/* Lado izquierdo */}
         <div className="confianza-textos">
-          <p className="confianza-etiqueta">Inversores confían en nosotros</p>
+          <p className="confianza-etiqueta">Inversores que confían en nosotros</p>
           <h2 className="confianza-titulo">
             Más de 1000 clientes <br />
             <span className="confianza-subtitulo">confían</span>

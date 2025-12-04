@@ -227,7 +227,7 @@ const categorias = [
       fecha: "12 Noviembre 2025",
       lecturaMin: 6,
       imagen:
-        "https://presidencia.gob.do/sites/default/files/styles/large/public/news/2025-09/PHOTO-2025-09-11-20-05-30%20%281%29.jpg?itok=nAkYnjr0",
+        "https://bedu-staging-assets.s3.us-west-2.amazonaws.com/ULA/derecho_laboral_h_ef7a9884f1.jpg",
       extracto:
         "En República Dominicana, desarrollar terrenos no es solo planificar calles, levantar infraestructura y vender lotes.",
       likes: 189,
@@ -335,7 +335,7 @@ return (
           <h1 className="blog-hero-title">Inspiración y Conocimiento</h1>
 
           <p className="blog-hero-sub">
-            Artículos, consejos y tendencias para impulsar tu crecimiento profesional y financiero
+            Artículos y consejos para impulsar tu crecimiento inmobiliario.
           </p>
 
           <div className="blog-search-wrapper">

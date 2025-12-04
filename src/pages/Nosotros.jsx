@@ -18,7 +18,8 @@ function Nosotros() {
 
 
       {/* Descripción */}
-      <section className="descripcion">
+     <section id="quienes-somos" className="descripcion">
+
         <div className="descripcion-bg-animation">
           <span></span>
           <span></span>
@@ -33,7 +34,7 @@ function Nosotros() {
           <h2>¿Quiénes Somos?</h2>
           <p>
             En <strong>Grupo Dimher</strong>, somos una empresa inmobiliaria líder en el mercado,
-            dedicada a ofrecer soluciones integrales en la compra, venta, alquiler y desarrollo de proyectos.
+            dedicada a ofrecer soluciones integrales en la venta y desarrollo de proyectos.
             Nos caracteriza la transparencia, el compromiso y la excelencia en cada uno de nuestros servicios.
           </p>
           <p>
@@ -44,41 +45,41 @@ function Nosotros() {
         </div>
       </section>
 
-      {/* Misión, Visión y Valores */}
-      <section className="mvv-section">
-        <div className="mvv-container">
-          <div className="mvv-card">
-            <FontAwesomeIcon icon={faBullseye} className="mvv-icon" />
-            <h3>Misión</h3>
-            <p>
-              Proporcionar servicios inmobiliarios de alta calidad, garantizando confianza,
-              innovación y resultados que mejoren la vida de nuestros clientes.
-            </p>
-          </div>
-          <div className="mvv-card">
-            <FontAwesomeIcon icon={faEye} className="mvv-icon" />
-            <h3>Visión</h3>
-            <p>
-              Ser la empresa inmobiliaria de referencia a nivel nacional, reconocida por su
-              innovación, profesionalismo y compromiso social.
-            </p>
-          </div>
-          <div className="mvv-card">
-            <FontAwesomeIcon icon={faHandshake} className="mvv-icon" />
-            <h3>Valores</h3>
-            <p>
-              Integridad, honestidad, excelencia, responsabilidad y pasión por servir.
-            </p>
-          </div>
-        </div>
-      </section>
+{/* Misión, Visión y Valores */}
+<section id="mision-vision-valores" className="mvv-section">
+  <div className="mvv-container">
+    <div className="mvv-card">
+      <FontAwesomeIcon icon={faBullseye} className="mvv-icon" />
+      <h3>Misión</h3>
+      <p>
+        Proporcionar servicios inmobiliarios de alta calidad, garantizando confianza,
+        innovación y resultados que mejoren la vida de nuestros clientes.
+      </p>
+    </div>
+    <div className="mvv-card">
+      <FontAwesomeIcon icon={faEye} className="mvv-icon" />
+      <h3>Visión</h3>
+      <p>
+        Ser la empresa inmobiliaria de referencia a nivel nacional, reconocida por su
+        innovación, profesionalismo y compromiso social.
+      </p>
+    </div>
+    <div className="mvv-card">
+      <FontAwesomeIcon icon={faHandshake} className="mvv-icon" />
+      <h3>Valores</h3>
+      <p>
+        Integridad, honestidad, excelencia, responsabilidad y pasión por servir.
+      </p>
+    </div>
+  </div>
+</section>
 
       {/* Logros / Estadísticas */}
       <section className="stats-section">
         <div className="stats-container">
           <div className="stat-card">
             <FontAwesomeIcon icon={faBuilding} className="stat-icon" />
-            <h3>+15</h3>
+            <h3>+14</h3>
             <p>Proyectos Completados</p>
           </div>
           <div className="stat-card">

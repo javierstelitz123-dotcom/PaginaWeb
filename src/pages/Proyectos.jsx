@@ -2,6 +2,8 @@ import React from "react";
 import "./Proyectos.css";
 import { MapPin } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
+
 
 
 
@@ -40,7 +42,7 @@ const Proyectos = () => {
       <div className="proyectos-content">
         <div className="imagen-container">
          
-          <div className="overlay-text"><strong>Proyectos</strong></div>
+          <div id="proyectos-header" className= "overlay-text"><strong>Proyectos</strong></div>
         </div>
 
         <div className="proyectos-grid">

@@ -64,7 +64,7 @@ const Proyecto1 = () => {
       <div className="proyecto-info-container">
         <div className="proyecto-descripcion">
           <h2>Detalles del Proyecto</h2>
- <p>Nuevo proyecto ecoturístico ¡Villas el Americano! ✨</p>
+ <p>Nuevo proyecto ¡Villas el Americano! ✨</p>
     <p>Ideal tanto para vivir como a modo de inversión. ¡Tú eliges!</p>
 
     <p>
@@ -72,7 +72,7 @@ const Proyecto1 = () => {
       Ubicado en la calle Los Pedregones, por los Tanques, detrás del Samán.
     </p>
 
-    <p>¡Fincas desde 1,527.49 metros en adelante! ⚡️</p>
+    <p>¡Fincas desde 1745.4 mt metros en adelante! ⚡️</p>
 
     <p>• Inicial de RD$ 500,000.00</p>
     <p>• Pagando cuotas mínimas de RD$18,000.00</p>

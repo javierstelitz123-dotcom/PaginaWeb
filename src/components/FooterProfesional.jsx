@@ -1,12 +1,21 @@
-import React from "react";  
+import React, { useEffect } from "react";  
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhoneAlt, faEnvelope, faMapMarkerAlt } from "@fortawesome/free-solid-svg-icons";
 import { faFacebookF, faInstagram, faTwitter, faYoutube, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import "./FooterProfesional.css";
 
 function FooterProfesional() {
+
+  // 🔥 Hace scroll al top cada vez que la ruta cambia
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [pathname, hash]);
+
   const LOGO_URL = "https://grupodimher.com/assets/images/logo_icon/logo.png";
 
   return (
@@ -26,10 +35,12 @@ function FooterProfesional() {
           <h4>Sobre Nosotros</h4>
           <ul>
             <li>
-              <NavLink to="/nosotros">¿Quiénes Somos?</NavLink>
+              <HashLink smooth to="/nosotros#quienes-somos">¿Quiénes Somos?</HashLink>
             </li>
             <li>
-              <NavLink to="/nosotros">Misión, Visión y Valores</NavLink>
+              <HashLink smooth to="/nosotros#mision-vision-valores">
+                Misión, Visión y Valores
+              </HashLink>
             </li>
           </ul>
         </div>
@@ -37,7 +48,13 @@ function FooterProfesional() {
         <div className="footer-col servicios-col">
           <h4>Servicios</h4>
           <ul>
-            <li><NavLink to="/proyectos">Proyectos Residenciales</NavLink></li>
+            <li>
+<HashLink smooth to="/proyectos#proyectos-header">
+  Proyectos Residenciales
+</HashLink>
+
+</li>
+
             <li><NavLink to="/contacto">Asesoría Legal</NavLink></li>
             <li><NavLink to="/contacto">Consultoría Inmobiliaria</NavLink></li>
           </ul>
@@ -57,7 +74,6 @@ function FooterProfesional() {
               <NavLink to="/contacto">grupodimher@gmail.com</NavLink>
             </li>
 
-            {/* ✅ MODIFICACIÓN: Ubicación lleva al mapa correctamente */}
             <li className="contacto-item">
               <FontAwesomeIcon icon={faMapMarkerAlt} />
               <HashLink smooth to="/contacto#mapa">Bonao, República Dominicana</HashLink>
@@ -68,39 +84,23 @@ function FooterProfesional() {
       </div>
 
       <div className="footer-redes-centradas">
-        <a 
-          href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" 
-          className="facebook" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr"
+          className="facebook" target="_blank" rel="noopener noreferrer">
           <FontAwesomeIcon icon={faFacebookF} />
         </a>
 
-        <a 
-          href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" 
-          className="instagram" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg=="
+          className="instagram" target="_blank" rel="noopener noreferrer">
           <FontAwesomeIcon icon={faInstagram} />
         </a>
 
-        <a 
-          href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1" 
-          className="whatsapp" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
+        <a href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1"
+          className="whatsapp" target="_blank" rel="noopener noreferrer">
           <FontAwesomeIcon icon={faWhatsapp} />
         </a>
 
-        <a 
-          href="https://www.youtube.com/results?search_query=grupo+dimher" 
-          className="youtube" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.youtube.com/results?search_query=grupo+dimher"
+          className="youtube" target="_blank" rel="noopener noreferrer">
           <FontAwesomeIcon icon={faYoutube} />
         </a>
       </div>

@@ -116,7 +116,7 @@ const Inicio = () => {
           <div className="why-card">
             <FontAwesomeIcon icon={faCheckCircle} className="why-icon" />
             <h3>Calidad Garantizada</h3>
-            <p>Construcciones con los más altos estándares de calidad.</p>
+            <p>Terrenos con valor y visión</p>
           </div>
           <div className="why-card">
             <FontAwesomeIcon icon={faChartLine} className="why-icon" />
@@ -161,7 +161,7 @@ const Inicio = () => {
       <h1>Sobre Nosotros</h1>
 
       <p>
-        Grupo Dimher desarrolla solares urbanizados con entradas impactantes,
+        Grupo Dimher desarrolla terrenos con entradas impactantes,
         garitas, calles con contenes, solares compactados, servicios de agua y
         electricidad, áreas verdes, cierre perimetral y, en algunos casos,
         Casa Club, asfalto, entre otros beneficios.
@@ -276,7 +276,7 @@ const Inicio = () => {
     {/* CARD 2 */}
 <article class="blog-card-item">
   <div class="blog-card-img">
-    <img src="https://presidencia.gob.do/sites/default/files/styles/large/public/news/2025-09/PHOTO-2025-09-11-20-05-30%20%281%29.jpg?itok=nAkYnjr0" />
+    <img src="https://bedu-staging-assets.s3.us-west-2.amazonaws.com/ULA/derecho_laboral_h_ef7a9884f1.jpg" />
   </div>
 
   <div class="blog-card-body">
@@ -342,7 +342,7 @@ const Inicio = () => {
           </motion.div>
 
           <motion.div className="metric-card" whileHover={{ scale: 1.05 }}>
-            <h3>+15</h3>
+            <h3>+14</h3>
             <p>Proyectos Completados</p>
           </motion.div>
 

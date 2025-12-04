@@ -63,9 +63,10 @@
 .galeria-container {
   position: relative;
   width: 70%;
-  margin: 60px auto 20px;
+  margin: 20px auto;  /* ← Sin exceso arriba */
   text-align: center;
 }
+
 
 /* Imagen principal */
 .imagen-principal img {

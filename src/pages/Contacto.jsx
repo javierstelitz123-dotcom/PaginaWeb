@@ -15,6 +15,8 @@ const Contacto = () => {
     mensaje: "",
   });
 
+  const [showPhoneOptions, setShowPhoneOptions] = useState(false); // Opciones teléfono visibles o no
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
 
@@ -29,33 +31,31 @@ const Contacto = () => {
 
     try {
       await emailjs.send(
-        "service_sd1n69h",        // ⚠️ Reemplaza con tu Service ID de EmailJS
-        "template_rxpva3n",       // ⚠️ Reemplaza con tu Template ID de EmailJS
+        "service_sd1n69h",        // Reemplaza con tu Service ID de EmailJS
+        "template_rxpva3n",       // Reemplaza con tu Template ID de EmailJS
         {
-          name: formData.nombre,     // Cambiado de from_name a name
-          email: formData.correo,    // Cambiado de from_email a email
+          name: formData.nombre,
+          email: formData.correo,
           subject: formData.asunto,
           message: formData.mensaje,
         },
-        "VsCYH7sqq0ZCeJhK-"         // ⚠️ Reemplaza con tu Public Key de EmailJS
+        "VsCYH7sqq0ZCeJhK-"       // Reemplaza con tu Public Key de EmailJS
       );
 
       setSubmitStatus('success');
       setFormData({ nombre: "", correo: "", asunto: "", mensaje: "" });
       
-      // Ocultar mensaje después de 5 segundos
-      setTimeout(() => setSubmitStatus(null), 5000);
+      setTimeout(() => setSubmitStatus(null), 5000); // Ocultar mensaje tras 5 segundos
     } catch (error) {
       console.error("Error al enviar:", error);
       setSubmitStatus('error');
-      
-      // Ocultar mensaje después de 5 segundos
       setTimeout(() => setSubmitStatus(null), 5000);
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  // Desplazamiento suave según hash en URL (mapa o contacto)
   useEffect(() => {
     if (location.hash === "#mapa") {
       setTimeout(() => {
@@ -70,6 +70,14 @@ const Contacto = () => {
       section.scrollIntoView({ behavior: "smooth" });
     }
   }, [location]);
+
+  // Función para ir al mapa al hacer clic en ubicación
+  const irAlMapa = () => {
+    const mapa = document.getElementById("mapa");
+    if (mapa) {
+      mapa.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <>
@@ -86,8 +94,38 @@ const Contacto = () => {
                   style={{ fontSize: "60px" }} 
                 />
                 <h3>Teléfono</h3>
-                <p>+1 829-345-6741</p>
+                <a 
+                  onClick={() => setShowPhoneOptions(true)}
+                  className="telefono-fisico"
+                >
+                  +1 829-345-6741
+                </a>
               </div>
+
+              {showPhoneOptions && (
+                <div className="phone-modal">
+                  <div className="phone-modal-content">
+                    <h4>¿Cómo deseas comunicarte?</h4>
+                    <a href="tel:+18293456741" className="phone-btn">
+                      📞 Llamar
+                    </a>
+                    <a 
+                      href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1"
+                      className="whatsapp-btn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      🟢 WhatsApp
+                    </a>
+                    <button 
+                      className="close-btn"
+                      onClick={() => setShowPhoneOptions(false)}
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div className="info-item">
                 <FontAwesomeIcon 
@@ -106,14 +144,20 @@ const Contacto = () => {
                   style={{ fontSize: "60px" }} 
                 />
                 <h3>Ubicación</h3>
-                <p>16 De Agosto, Bonao 42000</p>
+<p 
+  style={{ cursor: "pointer" }} 
+  onClick={irAlMapa}
+>
+  16 De Agosto, Bonao 42000
+</p>
+
+
               </div>
             </div>
 
             <form className="form-contacto" onSubmit={handleSubmit}>
               <h2 className="subtitulo-form">¿Tienes alguna pregunta?</h2>
 
-              {/* Mensajes de estado */}
               {submitStatus === 'success' && (
                 <div style={{
                   padding: "12px",
@@ -162,7 +206,7 @@ const Contacto = () => {
                   name="correo"
                   value={formData.correo}
                   onChange={handleChange}
-                  placeholder="ejemplo@correo.com"
+                  placeholder="correo@.com"
                   required
                   disabled={isSubmitting}
                 />

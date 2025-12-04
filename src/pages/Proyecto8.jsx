@@ -11,26 +11,35 @@ const Proyecto8 = () => {
 
   const currentUrl = window.location.href;
 
+  // GALERÍA DE IMÁGENES
   const imagenes = [
     "https://grupodimher.com/assets/images/property/gallery/67f8e5d864aed1744365016.jpg",
     "https://grupodimher.com/assets/images/property/gallery/67f8e5d885c501744365016.jpg",
     "https://grupodimher.com/assets/images/property/gallery/67f8e5d8a57221744365016.jpg",
-     "https://grupodimher.com/assets/images/property/gallery/67f8e5d8c943f1744365016.jpg",
-      "https://grupodimher.com/assets/images/property/gallery/67f8e5d8e8bb81744365016.jpg",
-       "https://grupodimher.com/assets/images/property/gallery/67f8e5d913bac1744365017.jpg",
-        "https://grupodimher.com/assets/images/property/gallery/67f8e5d92c5d21744365017.jpg",
-          "https://grupodimher.com/assets/images/property/gallery/67f8e5d9499731744365017.jpg",
-            "https://grupodimher.com/assets/images/property/gallery/67f8e5d963efe1744365017.jpg",
-             "https://grupodimher.com/assets/images/property/gallery/67f8e5d98361c1744365017.jpg", 
-             "https://grupodimher.com/assets/images/property/gallery/67f8e5d9a730d1744365017.jpg",
-               "https://grupodimher.com/assets/images/property/gallery/67f8e5d9cc1ec1744365017.jpg",
-                 "https://grupodimher.com/assets/images/property/gallery/67f8e5d9f10011744365017.jpg",
-                 "https://grupodimher.com/assets/images/property/gallery/67f8e5da21d8a1744365018.jpg",
-                 "https://grupodimher.com/assets/images/property/gallery/67f8e5da436741744365018.jpg",
-                 "https://grupodimher.com/assets/images/property/gallery/67f8e5da669a51744365018.jpg",
-                  "https://grupodimher.com/assets/images/property/gallery/67f8e5da86b9c1744365018.jpg",
-                   "https://grupodimher.com/assets/images/property/gallery/67f8e5daa9eef1744365018.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d8c943f1744365016.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d8e8bb81744365016.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d913bac1744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d92c5d21744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d9499731744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d963efe1744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d98361c1744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d9a730d1744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d9cc1ec1744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5d9f10011744365017.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5da21d8a1744365018.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5da436741744365018.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5da669a51744365018.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5da86b9c1744365018.jpg",
+    "https://grupodimher.com/assets/images/property/gallery/67f8e5daa9eef1744365018.jpg",
   ];
+
+  const siguienteImagen = () =>
+    setImagenActual((prev) => (prev + 1) % imagenes.length);
+
+  const anteriorImagen = () =>
+    setImagenActual((prev) => (prev - 1 + imagenes.length) % imagenes.length);
+
+  const seleccionarImagen = (index) => setImagenActual(index);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(currentUrl);
@@ -38,70 +47,58 @@ const Proyecto8 = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleVolver = () => {
-    navigate(-1);
-  };
-
-  const siguienteImagen = () => {
-    setImagenActual((prev) => (prev + 1) % imagenes.length);
-  };
-
-  const anteriorImagen = () => {
-    setImagenActual((prev) => (prev - 1 + imagenes.length) % imagenes.length);
-  };
-
-  const seleccionarImagen = (index) => {
-    setImagenActual(index);
-  };
-
   return (
     <section className="proyecto-detalle">
-      {/* Botón Volver */}
-      <button className="proyecto-volver" onClick={handleVolver}>
-        <FaArrowLeft /> Volver
-      </button>
 
-      {/* Banner / Slider */}
-      <div className="proyecto-banner">
-        <div className="proyecto-badge">Detalles de propiedad</div>
+      {/* ============================
+          HEADER TIPO PROYECTO 1/5/6/7
+      ============================ */}
+      <div
+        className="nuevo-header-proyecto"
+        style={{
+          backgroundImage: `url("https://grupodimher.com/assets/images/property/gallery/67f8e5d9f10011744365017.jpg")`,
+        }}
+      >
+        <div className="overlay-header"></div>
 
-        <div className="galeria-container">
-          <button className="flecha izquierda" onClick={anteriorImagen}>&lt;</button>
-          <div className="imagen-principal">
-            <img src={imagenes[imagenActual]} alt={`Vista ${imagenActual + 1}`} className="proyecto-banner-img" />
-          </div>
-          <button className="flecha derecha" onClick={siguienteImagen}>&gt;</button>
-        </div>
-<div className="miniaturas">
-  {imagenes.map((img, index) => (
-    <img
-      key={index}
-      src={img}
-      alt={`Miniatura ${index + 1}`}
-      className={`miniatura ${imagenActual === index ? "activa" : ""}`}
-      onClick={() => seleccionarImagen(index)}
-      style={{ border: '2px solid red' }} // solo para destacar
-    />
-  ))}
-</div>
+        <h1 className="header-titulo">Vista Sol</h1>
+        <p className="header-ubicacion">Nagua</p>
 
-
-        <div className="proyecto-banner-texto">
-          <h1>Vista Sol</h1>
-          <p>Nagua</p>
-        </div>
+        <button className="header-btn" onClick={() => navigate("/contacto")}>
+          Estoy interesado
+        </button>
       </div>
 
-      {/* Información general */}
+      {/* ============================
+          INFORMACIÓN DEL PROYECTO
+      ============================ */}
       <div className="proyecto-info-container">
-        <div className="proyecto-descripcion">
-          <h2>Detalles del Proyecto</h2>
-          <p>
-            Vista Sol ofrece una combinación de elegancia, confort y seguridad en una ubicación privilegiada en Nagua.
-            Diseñado para brindar una vida moderna y práctica, este proyecto cuenta con amplios espacios, áreas verdes
-            y un ambiente familiar ideal.
-          </p>
-        </div>
+<div className="proyecto-descripcion">
+  <h2>¡ATENCIÓN, INVERSIONISTAS!</h2>
+  <p>
+     DESCUBRE "VISTA SOL": TU NUEVO ESTILO DE VIDA EN NAUGUA 
+    <br /><br />
+
+    ¡OPORTUNIDAD ÚNICA EN ZONA TURÍSTICA!<br />
+    ¿Buscas un proyecto con alto potencial de plusvalía y rentabilidad garantizada?  Vista Sol no es solo un residencial, ¡es una puerta de entrada al futuro turístico de Nagua!
+    <br /><br />
+
+    📍 <strong>UBICACIÓN ESTRATÉGICA</strong><br />
+    ✅ A solo 8 minutos del nuevo Malecón de Nagua.<br />
+    ✅ 12 minutos de las playas más exclusivas de la región.<br />
+    ✅ Conectividad privilegiada: cercanía a vías principales, centros comerciales futuros y zonas gastronómicas.
+    <br /><br />
+
+    🏡 <strong>EL PROYECTO QUE REINVENTA EL CONCEPTO DE HOGAR:</strong><br />
+    ✔️ Diseños modernos: apartamentos y villas con acabados premium.<br />
+    ✔️ Áreas sociales VIP: piscina infinity, gimnasio eco-friendly, zonas BBQ + lounge.<br />
+    ✔️ Tecnología y seguridad: domótica básica, vigilancia 24/7 y acceso biométrico.<br />
+    ✔️ Espacios verdes: 40% del terreno dedicado a jardines y áreas de esparcimiento.
+    <br /><br />
+
+    ¡AGENDA TU CITA HOY MISMO!
+  </p>
+</div>
 
         <div className="proyecto-caracteristicas">
           <h2>Características</h2>
@@ -112,16 +109,51 @@ const Proyecto8 = () => {
             <li><MapPin className="icono" /> Ubicado estratégicamente en Nagua</li>
           </ul>
         </div>
-      </div>
 
-      {/* Compartir */}
+      </div>
+{/* ============================
+    SLIDER TIPO PROYECTO 1/5/6/7
+============================ */}
+<div className="galeria-container">
+
+  <button className="flecha izquierda" onClick={anteriorImagen}>‹</button>
+
+  <div className="imagen-principal">
+    <img
+      src={imagenes[imagenActual]}
+      alt="Imagen del proyecto"
+      className="proyecto-banner-img"
+    />
+  </div>
+
+  <button className="flecha derecha" onClick={siguienteImagen}>›</button>
+</div>
+
+{/* MINIATURAS IGUAL A LOS OTROS PROYECTOS */}
+<div className="mosaico-galeria">
+  {imagenes.map((img, index) => (
+    <img
+      key={index}
+      src={img}
+      alt={`foto-${index}`}
+      className={imagenActual === index ? "activa" : ""}
+      onClick={() => seleccionarImagen(index)}
+    />
+  ))}
+</div>
+
+
+      {/* ============================
+          COMPARTIR
+      ============================ */}
       <div className="blog1-share">
         <h3>Compartir ahora</h3>
+
         <div className="blog1-social-icons">
-          <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="facebook"><FaFacebookF /></a>
-          <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" target="_blank" rel="noopener noreferrer" className="instagram"><FaInstagram /></a>
-          <a href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" rel="noopener noreferrer" className="whatsapp"><FaWhatsapp /></a>
-          <a href="https://www.youtube.com/results?search_query=grupo+dimher" target="_blank" rel="noopener noreferrer" className="youtube"><FaYoutube /></a>
+          <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" className="facebook"><FaFacebookF /></a>
+          <a href="https://www.instagram.com/grupodimher" target="_blank" className="instagram"><FaInstagram /></a>
+          <a href="https://api.whatsapp.com/send/?phone=18098327894" target="_blank" className="whatsapp"><FaWhatsapp /></a>
+          <a href="https://youtube.com" target="_blank" className="youtube"><FaYoutube /></a>
         </div>
 
         <div className="blog1-copy-link-wrapper">
@@ -130,7 +162,13 @@ const Proyecto8 = () => {
             {copied ? "¡Copiado!" : "Copiar"}
           </button>
         </div>
+
+        <button className="proyecto-volver" onClick={() => navigate(-1)}>
+          <FaArrowLeft /> Volver
+        </button>
+
       </div>
+
     </section>
   );
 };

@@ -203,6 +203,88 @@
   border: none;
   pointer-events: auto;
 }
+.telefono-fisico {
+  color: #0a1a33;   /* el mismo color que usas en el texto */
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  display: block;  /* mantiene el espacio igual que un <p> */
+  margin-top: 8px;
+}
+
+.telefono-fisico:hover {
+  opacity: 0.8;     /* pequeño efecto al pasar el mouse */
+}
+.phone-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.phone-modal-content {
+  background: white;
+  padding: 35px 35px;   /* más espacio interno */
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 380px;    /* ligeramente más ancho */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.phone-modal-content h4 {
+  margin-bottom: 20px;
+  font-size: 25px;     /* más grande */
+  color: #000;         /* negro */
+  font-weight: 700;    /* más fuerte */
+}
+
+
+
+.phone-btn,
+.whatsapp-btn,
+.close-btn {
+  display: block;
+  width: 90%;
+  padding: 14px;
+  margin: 12px 0;      /* separados y centrados */
+  border-radius: 10px; 
+  font-size: 17px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+.close-btn {
+  width: 97%;
+  margin-top: 15px;
+}
+
+
+.phone-btn {
+  background: #1b5cff;
+  color: white;
+}
+
+.whatsapp-btn {
+  background: #25d366;
+  color: white;
+}
+
+.close-btn {
+  background: #ddd;
+  border: none;
+}
+
+
+
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 992px) {
