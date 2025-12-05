@@ -22,11 +22,11 @@ import Proyecto1 from "./pages/Proyecto1";
 import Proyecto2 from "./pages/Proyecto2";
 import Proyecto3 from "./pages/Proyecto3";
 import Proyecto4 from './pages/Proyecto4';
-import Proyecto5 from "./pages/Proyecto5"; // Residencial Dimher
+import Proyecto5 from "./pages/Proyecto5"; 
 import Proyecto6 from "./pages/Proyecto6";
 import Proyecto7 from "./pages/Proyecto7";
 import Proyecto8 from "./pages/Proyecto8";
-
+import Blog1 from "./pages/Blog1";
 
 import Nagua from "./pages/Nagua";
 import Bonao from "./pages/Bonao";
@@ -35,15 +35,37 @@ import Ciudades from "./pages/Ciudades";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import ProyectoRouter from "./pages/ProyectoRouter";
 
+import Preloader from "./components/Preloader";
 
+
+// 🔥 AQUI AGREGO EL LOADER EN CADA CAMBIO DE PÁGINA 🔥
 function AppContent() {
   const location = useLocation();
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    setLoading(true);
+
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1200); // tiempo del preloader
+
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
 
   return (
     <>
-      {/* Encabezado visible en todas las páginas */}
-      <Header />
+      {/* 🔥 PRELOADER */}
+      {loading && <Preloader />}
+
+      {/* 🔥 CONTENIDO OCULTO MIENTRAS EL PRELOADER ESTÁ ACTIVO */}
+      <div
+        style={{
+          opacity: loading ? 0 : 1,
+          transition: "opacity 0.4s ease",
+        }}
+      >
+        <Header />
 
       {/* Rutas principales */}
       <Routes>
@@ -60,22 +82,21 @@ function AppContent() {
         <Route path="/proyecto5" element={<Proyecto5 />} />
         <Route path="/proyecto6" element={<Proyecto6 />} />
         <Route path="/proyecto7" element={<Proyecto7 />} />
-           <Route path="/proyecto8" element={<Proyecto8 />} />
-       
+        <Route path="/proyecto8" element={<Proyecto8 />} />
+        <Route path="/blog1" element={<Blog1 />} />
 
         {/* Rutas para Ciudades */}
         <Route path="/ciudades" element={<Ciudades />} />
         <Route path="/nagua" element={<Nagua />} />
         <Route path="/bonao" element={<Bonao />} />
 
-         {/* Ruta dinámica */}
+        {/* Ruta dinámica */}
         <Route path="/proyecto/:id" element={<ProyectoRouter />} />
-        
       </Routes>
-      <ScrollToTopButton /> {/* este botón siempre estará visible cuando hagas scroll */}
 
-      {/* 🔹 Footer visible en TODAS las páginas */}
-      <FooterProfesional />
+      <ScrollToTopButton />
+        <FooterProfesional />
+      </div>
     </>
   );
 }

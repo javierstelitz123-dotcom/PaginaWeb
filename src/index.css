@@ -3,3 +3,14 @@
 @tailwind utilities;
 
 
+/* Oculta el contenido hasta que el preloader termine */
+.hidden-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cuando el preloader termina, aparece suave */
+.app-content {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
