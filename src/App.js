@@ -92,7 +92,16 @@ function AppContent() {
 
         {/* Ruta dinámica */}
         <Route path="/proyecto/:id" element={<ProyectoRouter />} />
+<Route path="/residencial-dimher" element={<Proyecto5 />} />
+<Route path="/villas-americano" element={<Proyecto1 />} />
+<Route path="/residencial-dona-amalia-2" element={<Proyecto2 />}/>
+<Route path="/residencial-don-soto" element={<Proyecto3 />}/>
+<Route path="/residencial-dona-amalia" element={<Proyecto4/>}/>
+<Route path="/residencial-don-bumba"element={<Proyecto6/>}/>
+<Route path="/residencial-los-alamos" element={<Proyecto7/>}/>
+
       </Routes>
+
 
       <ScrollToTopButton />
         <FooterProfesional />

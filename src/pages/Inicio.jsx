@@ -39,12 +39,12 @@ const Inicio = () => {
     {
       title: "Villas el Americano",
       location: "Bonao",
-      img: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEKQ3f6_P0lwvHskCszJCTijeyFRcFgp82KZb-HMvMLwVnimkD",
+      img: "https://grupodimher.com/assets/images/property/gallery/682ec1858da4a1747894661.jpg",
     },
     {
       title: "Residencial Doña Amalia 2",
       location: "Bonao",
-      img: "https://grupodimher.com/assets/images/property/thumb/682ebf83c161b1747894147.jpg",
+      img: "https://grupodimher.com/assets/images/property/gallery/682ebf84a7eca1747894148.jpg",
     },
     {
       title: "Residencial Don Soto",
