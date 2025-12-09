@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import "./BlogGrupoDimher.css";
 import { useLocation } from "react-router-dom";
 
+
+
 import {
   Search,
   Calendar,
@@ -22,6 +24,19 @@ export default function BlogGrupoDimher() {
   const params = new URLSearchParams(location.search);
   const categoriaFromURL = params.get("categoria");
   const idFromURL = Number(params.get("id"));
+  useEffect(() => {
+  if (!idFromURL || !categoriaFromURL) return;
+
+  setSelectedCategory(categoriaFromURL);
+
+  setTimeout(() => {
+    const articulo = document.getElementById(`articulo-${idFromURL}`);
+    if (articulo) {
+      articulo.scrollIntoView({ behavior: "smooth" });
+    }
+  }, 300);
+}, [idFromURL, categoriaFromURL]);
+
 
   const abrirArticulo = (categoria, id) => {
   // 1. Cambiar categoría
@@ -445,7 +460,13 @@ return (
 
 
           {filteredArticulos.map((art) => (
-            <div key={art.id} className="blog-card-dest" style={{ marginBottom: "40px" }}>
+         <div
+  key={art.id}
+  id={`articulo-${art.id}`}
+  className="blog-card-dest"
+  style={{ marginBottom: "40px" }}
+>
+
               <div
                 className="blog-card-dest-bg"
                 style={{
@@ -471,10 +492,10 @@ return (
 
                 {/* Mostrar contenido extra SOLO si coincide con idFromURL */}
 {/* TEXTO COMPLETO PARA PUBLICACIÓN 1 */} 
-{art.id === 1 && selectedCategory === "analisis-terrenos" && (
+{idFromURL === 1 && selectedCategory === "analisis-terrenos" && (
+
   <div className="blog-extra-content">
     <div className="blog-extra-full" style={{ marginTop: "20px" }}>
-
       <h3><strong>Análisis de Terrenos</strong></h3>
       <p>
         El análisis de terrenos es el proceso de evaluación integral de una propiedad antes de su adquisición, 
@@ -506,7 +527,6 @@ return (
         de urbanización. Terrenos bien ubicados con servicios cercanos reducen la inversión inicial y aceleran 
         la comercialización.
       </p>
-
     </div>
   </div>
 )}

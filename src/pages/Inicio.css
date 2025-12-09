@@ -264,17 +264,22 @@ background-color: rgba(255, 255, 255, 0.425);
 .btn-detalles {
   display: inline-block;
   padding: 10px 18px;
-  background: #f15a24; /* AZUL */
-  color: white;
+  background-color: #f15a24 !important;  /* Fuerza el color */
+  color: #fff !important;                /* Fuerza texto blanco */
   border-radius: 8px;
   font-size: 1.1rem;
   font-weight: 500;
-  text-decoration: none;
-  transition: 0.3s ease;
+  text-decoration: none !important;      /* Quita subrayado */
+  border: none;
+  transition: all 0.3s ease;
 }
+
+/* Hover */
 .btn-detalles:hover {
-  background: #f15a24;
+  background-color: #d94d1f !important;  /* Naranja más oscuro al pasar */
+  color: #fff !important;
 }
+
 
 .project-info p {
   color: #f15a24;
@@ -563,6 +568,13 @@ background-color: rgba(255, 255, 255, 0.425);
   margin-bottom: 10px;
   font-weight: 800;
 }
+
+.metric-card p {
+  font-size: 1.4rem;   /* Tamaño grande del texto */
+  font-weight: 500;    /* Más grosor */
+  margin-top: 10px;
+}
+
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 768px) {
