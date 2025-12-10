@@ -12,13 +12,13 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  padding: 15px 70px;
+  padding: 3px 40px;
   background-color: #fafafa;
   border-bottom: 2px solid #ebebeb;
 }
 
 .social-icons a {
-  font-size: 37px; /* tamaño duplicado */
+  font-size: 32px; /* tamaño duplicado */
   margin-right: 15px;
   transition: 0.3s ease;
 }
@@ -41,7 +41,7 @@
   justify-content: center;
   align-items: center;
   gap: 180px; /* más separación */
-  padding: 35px 0;
+  padding: 20px 0;
   background-color: #fff;
 }
 
@@ -52,20 +52,20 @@
 }
 
 .contact-item .icon {
-  font-size: 40px; /* duplicado */
+  font-size: 30px; /* duplicado */
   color: #f15a24;
 }
 
 .contact-item .label {
   margin: 0;
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 600;
   color: #1D3557;
 }
 
 .contact-item .info {
   margin: 0;
-  font-size: 23px;
+  font-size: 20px;
   font-weight: 700;
   color: #f15a24;
 }
@@ -75,13 +75,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1px 130px;
+  padding: 0px 130px;
   background-color: #fff;
   border-top: 2px solid #f1f1f1;
 }
 
 .logo img {
-  height: 130px; /* duplicado */
+  height: 90px; /* duplicado */
   object-fit: contain;
   margin-right: 30px; /* separación entre logo y menú */
   margin-top: 20px;
@@ -101,7 +101,7 @@
   text-decoration: none;
   color: #222;
   font-weight: 600;
-  font-size: 28px; /* duplicado */
+  font-size: 26px; /* duplicado */
   transition: all 0.3s ease;
 }
 
@@ -156,4 +156,17 @@
     top: 35px;
     right: 40px;
   }
+}
+/* ===== HEADER FIJO ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99999;
+}
+
+/* Evita que el contenido quede oculto debajo del header */
+body {
+  padding-top: 200px; /* ajusta este valor según la altura real de tu header */
 }

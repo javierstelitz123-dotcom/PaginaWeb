@@ -29,19 +29,17 @@
 }
 
 .logo-col .footer-logo {
-  width: 350px;        /* 🔥 Mucho más grande */
-  border-radius: 10px;
+  width: 280px;
+  border-radius: 8px;
   margin-bottom: 15px;
-  margin-left: -200px;  /* 🔥 Lo mueve un poco a la izquierda */
+  margin-left: 0;
+  display: block;
 }
-
 
 .footer-descripcion {
-  font-size: 1.2em;
-  line-height: 1.4;
-  opacity: 0.8;
-   margin-left: -200px;  /* 🔥 Lo mueve un poco a la izquierda */
+  margin-left: 0;
 }
+
 
 /* ==== Títulos y textos ==== */
 .footer-col h4 {
@@ -166,4 +164,128 @@
     height: 50px;
     font-size: 1.5em;
   }
+}
+/* ==== NEWSLETTER ESTILO LIMPIO MODERNO ==== */
+.newsletter-minimal {
+  background: transparent;
+  padding: 0;
+}
+
+/* Título */
+.newsletter-minimal h4 {
+  font-size: 1.4em;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Línea naranja */
+.newsletter-subline {
+  width: 45px;
+  height: 3px;
+  background-color: var(--color-acento);
+  margin: 8px 0 18px;
+}
+
+/* Texto */
+.newsletter-text {
+  font-size: 1em;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 15px;
+}
+
+/* Input estilo plano */
+.newsletter-form input {
+  width: 100%;
+  max-width: 300px;
+  padding: 14px;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.95em;
+  background-color: rgba(255,255,255,0.05);
+  color: #fff;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+/* Botón naranja limpio */
+.newsletter-form button {
+  background-color: var(--color-acento);
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.newsletter-form button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.newsletter-minimal h4::after {
+  display: none;
+}
+/* 🔧 ARREGLO TOTAL DEL LOGO */
+.logo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-col .footer-logo {
+  width: 260px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.footer-descripcion {
+  margin-left: 0 !important;
+}
+.newsletter-col {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* 🔧 FIX: Hacer que la PRIMERA columna .newsletter-minimal sea el logo */
+/* MOVER TODA LA PRIMERA COLUMNA (logo + texto) */
+.footer-col.newsletter-minimal:first-of-type {
+  transform: translateX(-100px); /* mueve ambos juntos */
+}
+
+
+/* Logo corregido */
+/* LOGO MÁS GRANDE SIN DISTORSIÓN */
+.footer-col.newsletter-minimal:first-of-type .footer-logo {
+  height: 120px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  margin: 0 0 15px 0 !important;
+  padding: 0 !important;
+  transform: none !important; /* ❗ muy importante */
+}
+
+
+
+.footer-col.newsletter-minimal:first-of-type .footer-descripcion {
+  margin-top: 5px !important;
+  text-align: left !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;   /* Permitir saltos naturales */
+  max-width: 380px !important;      /* 🔥 Hace que caiga EXACTAMENTE en 2 líneas */
+}
+
+
+
+
+/* Evitar que los estilos del newsletter afecten esta columna */
+.footer-col.newsletter-minimal:first-of-type h4,
+.footer-col.newsletter-minimal:first-of-type .newsletter-subline,
+.footer-col.newsletter-minimal:first-of-type .newsletter-form {
+  display: none !important;
 }
