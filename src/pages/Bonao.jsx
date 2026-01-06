@@ -14,13 +14,13 @@ const Bonao = () => {
     {
       nombre: "Residencial Dimher",
       ubicacion: "Bonao",
-      imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP4fPotyHtJFVHh20SUub_rIghwmwwL5q7yzgBxQ-IkGnddC9B",
+      imagen: "http://localhost:3000/static/media/imagen6.6537134f4d778a8758df.jpg",
       rutaDetalle: "/residencial-dimher",
     },
     {
       nombre: "Villas el Americano",
       ubicacion: "Bonao",
-      imagen: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEKQ3f6_P0lwvHskCszJCTijeyFRcFgp82KZb-HMvMLwVnimkD",
+      imagen: "https://grupodimher.com/assets/images/property/gallery/682ec1858da4a1747894661.jpg",
       rutaDetalle: "/villas-americano",
     },
     {
@@ -38,7 +38,7 @@ const Bonao = () => {
     {
       nombre: "Residencial Don Bumba",
       ubicacion: "Bonao",
-      imagen: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEKQ3f6_P0lwvHskCszJCTijeyFRcFgp82KZb-HMvMLwVnimkD",
+      imagen: "https://grupodimher.com/assets/images/property/gallery/682eb643ae3e61747891779.jpeg",
       rutaDetalle: "/residencial-don-bumba",
     },
     {
@@ -50,7 +50,7 @@ const Bonao = () => {
     {
       nombre: "Residencial los Alamos",
       ubicacion: "Bonao",
-      imagen: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEKQ3f6_P0lwvHskCszJCTijeyFRcFgp82KZb-HMvMLwVnimkD",
+      imagen: "https://grupodimher.com/assets/images/property/gallery/682ead79ad5b31747889529.jpg",
       rutaDetalle: "/residencial-los-alamos",
     },
     // Proyecto de Nagua agregado

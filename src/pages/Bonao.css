@@ -11,7 +11,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url('https://grupodimher.com/assets/images/frontend/breadcrumb/663f60dbb6e921715429595.png');
+  background-image: url('https://grupodimher.com/assets/images/property/gallery/682ead76e18401747889526.jpg');
   background-size: cover;
   background-position: center;
   z-index: 1;
@@ -53,7 +53,7 @@
   height: fit-content;
   margin: 0;
    margin-left: -60px;
-     margin-top: 70px;
+     margin-top: 65px;
 }
 
 .bonao-busqueda-title {
@@ -226,7 +226,7 @@ select:focus option {
   cursor: pointer;
   font-size: 1.1rem;
   margin-left: 80px;
-  margin-top: 600px;
+  margin-top: 500px;
   margin-bottom: 50px;
   transition: background 0.3s ease, transform 0.2s ease;
 }

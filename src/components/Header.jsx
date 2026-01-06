@@ -18,84 +18,88 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="header">
-      {/* ===== BARRA SUPERIOR ===== */}
-      <div className="top-bar">
-        <div className="social-icons">
-          <a
-            href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whatsapp"
-          >
-            <FontAwesomeIcon icon={faWhatsapp} />
-          </a>
-          <a
-            href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="facebook"
-          >
-            <FontAwesomeIcon icon={faFacebookF} />
-          </a>
+    <>
+      <header className="header">
+        {/* ===== BARRA SUPERIOR ===== */}
+        <div className="top-bar">
+          <div className="social-icons">
+            <a
+              href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whatsapp"
+            >
+              <FontAwesomeIcon icon={faWhatsapp} />
+            </a>
 
-          <a
-            href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg=="
-            target="_blank"
-            rel="noopener noreferrer"
-            className="instagram"
-          >
-            <FontAwesomeIcon icon={faInstagram} />
-          </a>
-          <a
-            href="https://www.youtube.com/results?search_query=grupo+dimher"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="youtube"
-          >
-            <FontAwesomeIcon icon={faYoutube} />
-          </a>
-        </div>
-      </div>
+            <a
+              href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="facebook"
+            >
+              <FontAwesomeIcon icon={faFacebookF} />
+            </a>
 
-      {/* ===== FRANJA MEDIA ===== */}
-      <div className="middle-bar">
+            <a
+              href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="instagram"
+            >
+              <FontAwesomeIcon icon={faInstagram} />
+            </a>
 
-        <NavLink
-          to="/contacto#contacto"
-          className="contact-item"
-          style={{ textDecoration: "none" }}
-        >
-          <FontAwesomeIcon icon={faPhoneAlt} className="icon" />
-          <div>
-            <p className="label">LLÁMANOS</p>
-            <p className="info">809-832-7894</p>
-          </div>
-        </NavLink>
-
-        {/* 🔥 AQUÍ VA LA MODIFICACIÓN — ESCRÍBENOS ES UN LINK A CONTACTO */}
-        <NavLink
-          to="/contacto#contacto"
-          className="contact-item"
-          style={{ textDecoration: "none" }}
-        >
-          <FontAwesomeIcon icon={faEnvelope} className="icon" />
-          <div>
-            <p className="label">ESCRÍBENOS</p>
-            <p className="info">info@grupodimher.com</p>
-          </div>
-        </NavLink>
-
-        <div className="contact-item">
-          <FontAwesomeIcon icon={faClock} className="icon" />
-          <div>
-            <p className="label">HORARIO</p>
-            <p className="info">L a V: 8:00 AM a 6:00 PM - S: 9:00 AM a 1:00 PM</p>
+            <a
+              href="https://www.youtube.com/results?search_query=grupo+dimher"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="youtube"
+            >
+              <FontAwesomeIcon icon={faYoutube} />
+            </a>
           </div>
         </div>
-      </div>
 
-      {/* ===== BARRA INFERIOR ===== */}
+        {/* ===== FRANJA MEDIA ===== */}
+        <div className="middle-bar">
+          <NavLink
+            to="/contacto#contacto"
+            className="contact-item"
+            style={{ textDecoration: "none" }}
+          >
+            <FontAwesomeIcon icon={faPhoneAlt} className="icon" />
+            <div>
+              <p className="label">LLÁMANOS</p>
+              <p className="info">809-832-7894</p>
+            </div>
+          </NavLink>
+
+          <NavLink
+            to="/contacto#contacto"
+            className="contact-item"
+            style={{ textDecoration: "none" }}
+          >
+            <FontAwesomeIcon icon={faEnvelope} className="icon" />
+            <div>
+              <p className="label">ESCRÍBENOS</p>
+              <p className="info">info@grupodimher.com</p>
+            </div>
+          </NavLink>
+
+          <div className="contact-item">
+            <FontAwesomeIcon icon={faClock} className="icon" />
+            <div>
+              <p className="label">HORARIO</p>
+              <p className="info">
+                L a V: 8:00 AM a 6:00 PM - S: 9:00 AM a 1:00 PM
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ===== BARRA INFERIOR (STICKY) ===== */}
       <div className="bottom-bar">
         <div className="logo">
           <img
@@ -119,10 +123,12 @@ const Header = () => {
           className={`hamburger ${isOpen ? "toggle" : ""}`}
           onClick={() => setIsOpen(!isOpen)}
         >
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
       </div>
-    </header>
+    </>
   );
 };
 

@@ -18,8 +18,8 @@
 }
 
 .social-icons a {
-  font-size: 32px; /* tamaño duplicado */
-  margin-right: 15px;
+  font-size: 35px; /* tamaño duplicado */
+  margin-right: 18px;
   transition: 0.3s ease;
 }
 
@@ -52,20 +52,20 @@
 }
 
 .contact-item .icon {
-  font-size: 30px; /* duplicado */
+  font-size: 35px; /* duplicado */
   color: #f15a24;
 }
 
 .contact-item .label {
   margin: 0;
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 600;
   color: #1D3557;
 }
 
 .contact-item .info {
   margin: 0;
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 700;
   color: #f15a24;
 }
@@ -81,7 +81,7 @@
 }
 
 .logo img {
-  height: 90px; /* duplicado */
+  height: 95px; /* duplicado */
   object-fit: contain;
   margin-right: 30px; /* separación entre logo y menú */
   margin-top: 20px;
@@ -91,7 +91,7 @@
 /* ===== NAV ===== */
 .nav-links {
   display: flex;
-  gap: 40px; /* duplicado */
+  gap: 45px; /* duplicado */
   list-style: none;
   margin: 0;
   padding: 0;
@@ -157,16 +157,16 @@
     right: 40px;
   }
 }
-/* ===== HEADER FIJO ===== */
-.header {
-  position: fixed;
+/* ===== SOLO BARRA INFERIOR STICKY ===== */
+.bottom-bar {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
   z-index: 99999;
+  background-color: #fff;
 }
 
-/* Evita que el contenido quede oculto debajo del header */
 body {
-  padding-top: 200px; /* ajusta este valor según la altura real de tu header */
+  padding-top: 0;
 }
+
+

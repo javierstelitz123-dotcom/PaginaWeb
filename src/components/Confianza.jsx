@@ -57,10 +57,7 @@ const logos = [
     img: "https://grupodimher.com/assets/images/property/gallery/67f8e5d9499731744365017.jpg",
     nombre: "Vista Sol",
   },
-  {
-    img: "https://scontent.fhex6-1.fna.fbcdn.net/v/t39.30808-6/468364622_580511711144581_7757390786811682724_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=MYgMFs2yIaIQ7kNvwEWPMRf&_nc_oc=AdnJNq4Xp3Kp5syDCIZAbdxRaxXGaxdhr4drqOQNy5qkLKmT3x6tWNUQ4stOcfZ4Tb4&_nc_zt=23&_nc_ht=scontent.fhex6-1.fna&_nc_gid=K_yy_EHvkm9-jytbsL-Mwg&oh=00_AfnApF-cC5dUlsW30n4DnPNXvH32vQceqVdSLktOkwiFxQ&oe=69390C60",
-    nombre: "Residencial Jade",
-  },
+
 ];
 
 const Confianza = () => {
