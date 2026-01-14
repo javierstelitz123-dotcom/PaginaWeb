@@ -103,16 +103,21 @@ const Confianza = () => {
       </div>
 
   {/* Showcase de proyectos */}
+{/* Showcase de proyectos */}
 <div className="proyectos-showcase">
   <div className="proyectos-track">
-    {[...logos, ...logos].map((logo, i) => (
-      <div key={i} className="proyecto-card">
-        <img src={logo.img} className="proyecto-img" alt={logo.nombre} />
-        <p className="proyecto-nombre">{logo.nombre}</p>
-      </div>
+    {logos.map((logo, i) => (
+<div className="proyecto-card">
+  <div className="proyecto-img-wrap">
+    <img src={logo.img} alt={logo.nombre} />
+  </div>
+  <h4>{logo.nombre}</h4>
+</div>
+
     ))}
   </div>
 </div>
+
 
     </section>
   );

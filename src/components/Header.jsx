@@ -21,46 +21,7 @@ const Header = () => {
     <>
       <header className="header">
         {/* ===== BARRA SUPERIOR ===== */}
-        <div className="top-bar">
-          <div className="social-icons">
-            <a
-              href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whatsapp"
-            >
-              <FontAwesomeIcon icon={faWhatsapp} />
-            </a>
-
-            <a
-              href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="facebook"
-            >
-              <FontAwesomeIcon icon={faFacebookF} />
-            </a>
-
-            <a
-              href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="instagram"
-            >
-              <FontAwesomeIcon icon={faInstagram} />
-            </a>
-
-            <a
-              href="https://www.youtube.com/results?search_query=grupo+dimher"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="youtube"
-            >
-              <FontAwesomeIcon icon={faYoutube} />
-            </a>
-          </div>
-        </div>
-
+      
         {/* ===== FRANJA MEDIA ===== */}
         <div className="middle-bar">
           <NavLink

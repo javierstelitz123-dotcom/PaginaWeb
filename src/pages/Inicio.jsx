@@ -60,8 +60,8 @@ const Inicio = () => {
         <div className="hero-bg-letras"></div>
 
         <div className="hero-bg-nombre">
-          <span className="grupo">Grupo</span>
-          <span className="dimher">Dimher</span>
+          <span className="grupo"></span>
+          <span className="dimher"></span>
         </div>
 
         <div className="hero-container">
@@ -161,11 +161,11 @@ const Inicio = () => {
       <h1>Sobre Nosotros</h1>
 
       <p>
-        Grupo Dimher desarrolla terrenos con entradas impactantes,
-        garitas, calles con contenes, solares compactados, servicios de agua y
-        electricidad, áreas verdes, cierre perimetral y, en algunos casos,
-        Casa Club, asfalto, entre otros beneficios.
-      
+     En Grupo Dimher transformamos la tierra en oportunidades reales de inversión y desarrollo. Somos una empresa
+      inmobiliaria especializada en la urbanización y comercialización de terrenos, 
+     comprometida con crear proyectos que combinan plusvalía, diseño y funcionalidad.
+
+
       </p>
 
       <Link to="/nosotros" className="sobre-btn">
@@ -182,7 +182,7 @@ const Inicio = () => {
 {/* ================= PROYECTOS DESTACADOS ================= */}
 <section className="featured-projects">
 
-  <p className="featured-subtitle">Últimas propiedades</p>
+  <p className="featured-subtitle">Explora nuestros ultimos proyectos</p>
 
   <h2 className="featured-title">Explora las ultimas propiedades</h2>
 
@@ -347,7 +347,7 @@ const Inicio = () => {
           </motion.div>
 
           <motion.div className="metric-card" whileHover={{ scale: 1.05 }}>
-            <h3>+5</h3>
+            <h3>+6</h3>
             <p>Años de Experiencia</p>
           </motion.div>
         </div>

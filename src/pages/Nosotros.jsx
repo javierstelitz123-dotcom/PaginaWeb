@@ -32,16 +32,29 @@ function Nosotros() {
         </div>
         <div className="container">
           <h2>¿Quiénes Somos?</h2>
-          <p>
-            En <strong>Grupo Dimher</strong>, somos una empresa inmobiliaria líder en el mercado,
-            dedicada a ofrecer soluciones integrales en la venta y desarrollo de proyectos.
-            Nos caracteriza la transparencia, el compromiso y la excelencia en cada uno de nuestros servicios.
-          </p>
-          <p>
-            Nuestro objetivo es convertir los sueños de nuestros clientes en realidades, creando espacios
-            que inspiren confianza y bienestar. Contamos con un equipo profesional que trabaja con pasión
-            para superar las expectativas en cada proyecto.
-          </p>
+       <p>
+      En <strong>Grupo Dimher</strong> transformamos la tierra en oportunidades reales de inversión y desarrollo.
+      Somos una empresa inmobiliaria especializada en la urbanización y comercialización de terrenos,
+      comprometida con crear proyectos que combinan plusvalía, diseño y funcionalidad.
+    </p>
+
+    <p>
+      Cada uno de nuestros desarrollos está cuidadosamente planeado para ofrecer entradas impactantes,
+      garitas de acceso, calles con contenes, solares debidamente compactados y servicios esenciales
+      como agua potable y electricidad, garantizando así seguridad, orden y comodidad desde el primer día.
+    </p>
+
+    <p>
+      Además, incorporamos áreas verdes, cierres perimetrales y, en proyectos seleccionados,
+      Casa Club, calles asfaltadas y amenidades adicionales, elevando la calidad de vida de
+      nuestros clientes y el valor de su inversión.
+    </p>
+
+    <p>
+      En <strong>Grupo Dimher</strong> creemos que un terreno es más que un espacio: es el inicio de un hogar,
+      un proyecto de vida o una inversión sólida. Por eso trabajamos con visión, responsabilidad y pasión,
+      desarrollando comunidades pensadas para crecer hoy y en el futuro.
+    </p>
         </div>
       </section>
 
@@ -89,7 +102,7 @@ function Nosotros() {
           </div>
           <div className="stat-card">
             <FontAwesomeIcon icon={faHome} className="stat-icon" />
-            <h3>+5</h3>
+            <h3>+6</h3>
             <p>Años de Experiencia</p>
           </div>
         </div>
