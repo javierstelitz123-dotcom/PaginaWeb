@@ -130,9 +130,9 @@ const Proyecto7 = () => {
 
         <div className="blog1-social-icons">
           <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" className="facebook"><FaFacebookF /></a>
-          <a href="https://www.instagram.com/grupodimher" target="_blank" className="instagram"><FaInstagram /></a>
-          <a href="https://api.whatsapp.com/send/?phone=18098327894" target="_blank" className="whatsapp"><FaWhatsapp /></a>
-          <a href="https://youtube.com" target="_blank" className="youtube"><FaYoutube /></a>
+          <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" target="_blank" className="instagram"><FaInstagram /></a>
+          <a href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" className="whatsapp"><FaWhatsapp /></a>
+          <a href="https://youtube.com/@grupodimher6?si=961DpZK1m_0fJFr3" target="_blank" className="youtube"><FaYoutube /></a>
         </div>
 
         <div className="blog1-copy-link-wrapper">

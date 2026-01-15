@@ -91,7 +91,7 @@ const Blog1 = () => {
               <FaWhatsapp />
             </a>
             <a
-              href="https://www.youtube.com/results?search_query=grupo+dimher"
+              href="https://youtube.com/@grupodimher6?si=961DpZK1m_0fJFr3"
               target="_blank"
               rel="noopener noreferrer"
               className="youtube"

@@ -122,7 +122,7 @@ const Proyecto5 = () => {
           <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="facebook"><FaFacebookF /></a>
           <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" target="_blank" rel="noopener noreferrer" className="instagram"><FaInstagram /></a>
           <a href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" rel="noopener noreferrer" className="whatsapp"><FaWhatsapp /></a>
-          <a href="https://www.youtube.com/results?search=query=grupo+dimher" target="_blank" rel="noopener noreferrer" className="youtube"><FaYoutube /></a>
+          <a href="https://youtube.com/@grupodimher6?si=961DpZK1m_0fJFr3" target="_blank" rel="noopener noreferrer" className="youtube"><FaYoutube /></a>
         </div>
 
         <div className="blog1-copy-link-wrapper">

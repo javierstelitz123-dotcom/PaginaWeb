@@ -114,10 +114,10 @@ const Proyecto4 = () => {
         <h3>Compartir ahora</h3>
 
         <div className="blog1-social-icons">
-          <a href="#" className="facebook"><FaFacebookF /></a>
-          <a href="#" className="instagram"><FaInstagram /></a>
-          <a href="#" className="whatsapp"><FaWhatsapp /></a>
-          <a href="#" className="youtube"><FaYoutube /></a>
+          <a href="https://www.facebook.com/share/1AduQcnyL6/?mibextid=wwXIfr" className="facebook"><FaFacebookF /></a>
+          <a href="https://www.instagram.com/grupodimher?igsh=MXJrcmt5OXNwamc5Mg==" className="instagram"><FaInstagram /></a>
+          <a href="https://api.whatsapp.com/send/?phone=18098327894&text&type=phone_number&app_absent=0&wame_ctl=1" className="whatsapp"><FaWhatsapp /></a>
+          <a href="https://youtube.com/@grupodimher6?si=961DpZK1m_0fJFr3" className="youtube"><FaYoutube /></a>
         </div>
 
         <div className="blog1-copy-link-wrapper">

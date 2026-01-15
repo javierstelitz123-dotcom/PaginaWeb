@@ -108,6 +108,11 @@ function FooterProfesional() {
               <FontAwesomeIcon icon={faEnvelope} />
               <NavLink to="/contacto">grupodimher@gmail.com</NavLink>
             </li>
+      
+             <li className="contacto-item">
+              <FontAwesomeIcon icon={faEnvelope} />
+              <NavLink to="/contacto"> info@grupodimher.com</NavLink>
+            </li>
             <li className="contacto-item">
               <FontAwesomeIcon icon={faMapMarkerAlt} />
               <HashLink smooth to="/contacto#mapa">Bonao, República Dominicana</HashLink>
@@ -164,7 +169,7 @@ function FooterProfesional() {
           <FontAwesomeIcon icon={faWhatsapp} />
         </a>
 
-        <a href="https://www.youtube.com/results?search_query=grupo+dimher" className="youtube" target="_blank" rel="noopener noreferrer">
+        <a href="https://youtube.com/@grupodimher6?si=961DpZK1m_0fJFr3" className="youtube" target="_blank" rel="noopener noreferrer">
           <FontAwesomeIcon icon={faYoutube} />
         </a>
       </div>
