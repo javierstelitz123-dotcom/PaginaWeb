@@ -3,6 +3,16 @@ import "./Nagua.css";
 import { FaMapMarkerAlt, FaArrowLeft } from "react-icons/fa"; 
 import { useNavigate } from "react-router-dom";
 
+
+import Vistasol from "../assets/Vistasol.jpg";
+import Dimher from "../assets/Dimher.png";
+import Paraiso from "../assets/Paraiso.png";
+import Amalia2 from "../assets/amalia2.png";
+import Soto from "../assets/Soto.png";
+import Bumba from "../assets/Bumba.png";
+import Amalia from "../assets/amalia.png";
+import Alamos from "../assets/Alamos.png";
+
 const Nagua = () => {
   const navigate = useNavigate();
   const [filtro, setFiltro] = useState(""); // input del usuario
@@ -10,57 +20,57 @@ const Nagua = () => {
 const [ubicacionFiltro, setUbicacionFiltro] = useState("todas");
 
   // Datos de proyectos disponibles
-  const proyectos = [
-    {
-      nombre: "Vista Sol",
-      ubicacion: "Nagua",
-      imagen: "https://grupodimher.com/assets/images/property/thumb/67f8e5d824aca1744365016.jpg",
-      rutaDetalle: "/proyecto8",
-    },
-    {
-      nombre: "Residencial Dimher",
-      ubicacion: "Bonao",
-      imagen: "http://localhost:3000/static/media/imagen6.6537134f4d778a8758df.jpg",
-      rutaDetalle: "/residencial-dimher",
-        
-    },
-    {
-      nombre: "Villas el Americano",
-      ubicacion: "Bonao",
-      imagen: "https://grupodimher.com/assets/images/property/gallery/682ec1858da4a1747894661.jpg",
-      rutaDetalle: "/villas-americano",
-    },
-    {
-      nombre: "Residencial Doña Amalia 2",
-      ubicacion: "Bonao",
-      imagen: "https://grupodimher.com/assets/images/property/thumb/682ebf83c161b1747894147.jpg",
-      rutaDetalle: "/residencial-dona-amalia-2",
-    },
-    {
-      nombre: "Residencial Don Soto",
-      ubicacion: "Bonao",
-      imagen: "https://grupodimher.com/assets/images/property/thumb/682eba0839c291747892744.jpg",
-      rutaDetalle: "/residencial-don-soto",
-    },
-    {
-      nombre: "Residencial Don Bumba",
-      ubicacion: "Bonao",
-      imagen: "https://grupodimher.com/assets/images/property/gallery/682eb643ae3e61747891779.jpeg",
-      rutaDetalle: "/residencial-don-bumba",
-    },
-    {
-      nombre: "Residencial Doña Amalia",
-      ubicacion: "Bonao",
-      imagen: "https://novaris.grupodimher.com/documentos/empresas/877/pr8/FEP76RK2EQ6X2A8AQ4YRFW8F87537XQDY6P3T0P6NS121EVP8R6TLJZQML6T.jpg",
-      rutaDetalle: "/residencial-dona-amalia",
-    },
-      {
-      nombre: "Residencial los Alamos",
-      ubicacion: "Bonao",
-      imagen: "https://grupodimher.com/assets/images/property/gallery/682ead79ad5b31747889529.jpg",
-      rutaDetalle: "/residencial-los-alamos",
-    },
-  ];
+ const proyectos = [
+  {
+    nombre: "Vista Sol",
+    ubicacion: "Nagua",
+    imagen: Vistasol,
+    rutaDetalle: "/proyecto8",
+  },
+  {
+    nombre: "Residencial Dimher",
+    ubicacion: "Bonao",
+    imagen: Dimher,
+    rutaDetalle: "/residencial-dimher",
+  },
+  {
+    nombre: "Villas el Americano",
+    ubicacion: "Bonao",
+    imagen: Paraiso,
+    rutaDetalle: "/villas-americano",
+  },
+  {
+    nombre: "Residencial Doña Amalia 2",
+    ubicacion: "Bonao",
+    imagen: Amalia2,
+    rutaDetalle: "/residencial-dona-amalia-2",
+  },
+  {
+    nombre: "Residencial Don Soto",
+    ubicacion: "Bonao",
+    imagen: Soto,
+    rutaDetalle: "/residencial-don-soto",
+  },
+  {
+    nombre: "Residencial Don Bumba",
+    ubicacion: "Bonao",
+    imagen: Bumba,
+    rutaDetalle: "/residencial-don-bumba",
+  },
+  {
+    nombre: "Residencial Doña Amalia",
+    ubicacion: "Bonao",
+    imagen: Amalia,
+    rutaDetalle: "/residencial-dona-amalia",
+  },
+  {
+    nombre: "Residencial Los Álamos",
+    ubicacion: "Bonao",
+    imagen: Alamos,
+    rutaDetalle: "/residencial-los-alamos",
+  },
+];
+
 
   // Función de filtrado mejorada
   const filtrarProyectos = () => {
