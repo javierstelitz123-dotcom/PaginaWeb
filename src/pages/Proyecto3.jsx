@@ -3,22 +3,30 @@ import "./Proyecto3.css";
 import { MapPin, Home, Ruler, Building2 } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+/* ================= IMÁGENES ================= */
+import Soto1 from "../assets/soto1.png";
+import Soto2 from "../assets/soto2.png";
+import Soto3 from "../assets/soto3.png";
+import Soto4 from "../assets/soto4.png";
+import Soto5 from "../assets/soto5.png";
+import Soto6 from "../assets/soto6.png";
+import Soto7 from "../assets/soto7.png";
 
 const Proyecto3 = () => {
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const currentUrl = window.location.href;
 
+  /* ================= GALERÍA ================= */
   const imagenes = [
-    "https://grupodimher.com/assets/images/property/gallery/682eba08908541747892744.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682eba08ccf161747892744.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682eba090f0461747892745.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682eba09445dd1747892745.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682eba098d7c61747892745.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682eba09ceda01747892745.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682eba0a24b4e1747892746.jpg",
+    Soto1,
+    Soto2,
+    Soto3,
+    Soto4,
+    Soto5,
+    Soto6,
+    Soto7,
   ];
-
   const [imagenActual, setImagenActual] = useState(0);
 
   const moverImagen = (direccion) => {

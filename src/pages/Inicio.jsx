@@ -4,6 +4,10 @@ import "./Inicio.css";
 import { motion } from "framer-motion";
 import Ciudades from './Ciudades';
 import Confianza from "../components/Confianza";
+import Paraiso from "../assets/Paraiso.png";
+import Soto from "../assets/Soto.png";
+import Amalia from "../assets/amalia2.png";
+
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -34,22 +38,22 @@ const Inicio = () => {
 
   // ⚠️ NO usamos inicioData en el JSX para NO CAMBIAR NADA
 
-  // Proyectos siguen estáticos
+  // Proyectos con imágenes locales
   const proyectos = [
     {
-      title: "Villas el Americano",
+      title: "Villas el Paraíso",
       location: "Bonao",
-      img: "https://grupodimher.com/assets/images/property/gallery/682ec1858da4a1747894661.jpg",
+      img: Paraiso,
     },
     {
       title: "Residencial Doña Amalia 2",
       location: "Bonao",
-      img: "https://grupodimher.com/assets/images/property/gallery/682ebf84a7eca1747894148.jpg",
+      img: Amalia,
     },
     {
       title: "Residencial Don Soto",
       location: "Bonao",
-      img: "https://grupodimher.com/assets/images/property/thumb/682eba0839c291747892744.jpg",
+      img: Soto,
     },
   ];
 

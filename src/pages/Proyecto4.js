@@ -9,6 +9,10 @@ import {
   FaArrowLeft,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+/* ================= IMÁGENES ================= */
+import Amalia1 from "../assets/amalia1.png";
+import Amalia02 from "../assets/amalia02.png";
+import Amalia3 from "../assets/amalia3.png";
 
 const Proyecto4 = () => {
   const [copied, setCopied] = useState(false);
@@ -18,15 +22,12 @@ const Proyecto4 = () => {
   /* 🔥 Imagen que tú pediste como fondo del header */
   const imagenHeader =
     "https://novaris.grupodimher.com/documentos/empresas/877/pr8/FEP76RK2EQ6X2A8AQ4YRFW8F87537XQDY6P3T0P6NS121EVP8R6TLJZQML6T.jpg";
-
+/* ================= GALERÍA ================= */
   const imagenes = [
-    imagenHeader,
-    "https://tse2.mm.bing.net/th/id/OIP._DJzIcx2O5G7e9XqTiBkbwHaHa?pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3",
-    "https://tse3.mm.bing.net/th/id/OIP.6nzd8m9NMe61U9ROWLAriQHaHa?pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3",
-    "https://hnrealtygrouprd.com/wp-content/uploads/2022/03/A_1-Photo.jpg",
-    
+    Amalia1,
+    Amalia02,
+    Amalia3,
   ];
-
   const [imagenActual, setImagenActual] = useState(0);
 
   const moverImagen = (direccion) => {

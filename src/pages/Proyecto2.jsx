@@ -3,6 +3,15 @@ import "./Proyecto2.css";
 import { MapPin, Home, Ruler, Building2 } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+/* ================= IMÁGENES ================= */
+import Amalia21 from "../assets/amalia2.1.png";
+import Amalia22 from "../assets/amalia2.2.png";
+import Amalia23 from "../assets/amalia2.3.png";
+import Amalia24 from "../assets/amalia2.4.png";
+import Amalia25 from "../assets/amalia2.5.png";
+import Amalia26 from "../assets/amalia2.6.png";
+import Amalia27 from "../assets/amalia2.7.png";
+import Amalia28 from "../assets/amalia2.8.png";
 
 const Proyecto2 = () => {
   const [copied, setCopied] = useState(false);
@@ -15,16 +24,18 @@ const Proyecto2 = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
+/* ================= GALERÍA ================= */
   const imagenes = [
-    "https://grupodimher.com/assets/images/property/gallery/682ebf842a8b21747894148.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf84653881747894148.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf84a7eca1747894148.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf84e60091747894148.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf852b8771747894149.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf85610be1747894149.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf859d62c1747894149.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ebf85e1cd11747894149.jpg",
+    Amalia21,
+    Amalia22,
+    Amalia23,
+    Amalia24,
+    Amalia25,
+    Amalia26,
+    Amalia27,
+    Amalia28,
   ];
+
 
   const [imagenActual, setImagenActual] = useState(0);
 

@@ -274,6 +274,33 @@
 .blog1-copy-button:hover {
   background-color: #ff9500;
 }
+/* ================================
+   MOSAICO DE IMÁGENES (MÁS GRANDES)
+================================ */
+.mosaico-galeria {
+  max-width: 1800px;
+  margin: 100px auto 0;   /* ⬅ más separación arriba */
+  padding: 0 40px;       /* ⬅ más aire lateral */
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 30px;              /* ⬅ más separación entre imágenes */
+}
+
+
+.mosaico-galeria img {
+  width: 100%;
+  height: 380px;           /* más altura */
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+  transition: transform 0.3s ease;
+}
+
+.mosaico-galeria img:hover {
+  transform: scale(1.04);
+}
+
 
 /* ================================
    RESPONSIVE
