@@ -285,20 +285,24 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 30px;              /* ⬅ más separación entre imágenes */
+
+  border-radius: 24px;
+  padding: 60px 40px;
 }
+
 
 
 .mosaico-galeria img {
   width: 100%;
-  height: 380px;           /* más altura */
+  height: 380px;
   object-fit: cover;
-  border-radius: 16px;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+  border-radius: 18px;
   transition: transform 0.3s ease;
+  will-change: transform;
 }
 
 .mosaico-galeria img:hover {
-  transform: scale(1.04);
+  transform: scale(1.02); /* ⬅ menos agresivo */
 }
 
 
@@ -331,4 +335,16 @@
     flex-direction: column;
     align-items: center;
   }
+  @media (max-width: 900px) {
+  .mosaico-galeria {
+    margin-top: 70px;
+    padding: 30px 20px;
+    gap: 22px;
+  }
+
+  .mosaico-galeria img {
+    height: 260px;
+  }
+}
+
 }

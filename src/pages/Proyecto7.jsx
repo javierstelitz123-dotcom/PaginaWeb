@@ -10,28 +10,42 @@ import {
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
+/* ================= IMÁGENES ================= */
+import Alamos1 from "../assets/alamos1.png";
+import Alamos2 from "../assets/alamos2.png";
+import Alamos3 from "../assets/alamos3.png";
+import Alamos4 from "../assets/alamos4.png";
+import Alamos5 from "../assets/alamos5.png";
+import Alamos6 from "../assets/alamos6.png";
+import Alamos7 from "../assets/alamos7.png";
+import Alamos8 from "../assets/alamos8.png";
+import Alamos9 from "../assets/alamos9.png";
+import Alamos10 from "../assets/alamos10.png";
+import Alamos11 from "../assets/alamos11.png";
+import Alamos12 from "../assets/alamos12.png";
+
 const Proyecto7 = () => {
   const [copied, setCopied] = useState(false);
   const [indice, setIndice] = useState(0);
   const currentUrl = window.location.href;
   const navigate = useNavigate();
 
-  // GALERÍA DEL PROYECTO 7
+/* ================= GALERÍA ================= */
   const imagenes = [
-    "https://grupodimher.com/assets/images/property/gallery/682ead76e18401747889526.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead77208321747889527.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead775c1a51747889527.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead779a55b1747889527.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead77d54a31747889527.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead781d5c01747889528.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead785a9e31747889528.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead789b2631747889528.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead78db4c11747889528.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead7910f461747889529.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead7934db81747889529.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead79728331747889529.jpg",
-    "https://grupodimher.com/assets/images/property/gallery/682ead79ad5b31747889529.jpg",
+    Alamos1,
+    Alamos2,
+    Alamos3,
+    Alamos4,
+    Alamos5,
+    Alamos6,
+    Alamos7,
+    Alamos8,
+    Alamos9,
+    Alamos10,
+    Alamos11,
+    Alamos12,
   ];
+
 
   const siguiente = () =>
     setIndice((prev) => (prev + 1) % imagenes.length);
