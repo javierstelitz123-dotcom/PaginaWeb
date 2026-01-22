@@ -150,10 +150,11 @@ const Inicio = () => {
         src="https://grupodimher.com/assets/images/property/gallery/67f8e5d8c943f1744365016.jpg"
         alt="img2"
       />
-      <img
-        src="https://grupodimher.com/assets/images/property/gallery/682ec1858da4a1747894661.jpg"
-        alt="img3"
-      />
+   <img
+  src={Paraiso}
+  alt="Paraiso"
+/>
+
       <img
         src="http://localhost:3000/static/media/img2.243d7c75766465000976.jpg"
         alt="img4"
