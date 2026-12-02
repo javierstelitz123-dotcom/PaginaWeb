@@ -4,14 +4,14 @@ import { MapPin, Home, Ruler, Building2 } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 /* ================= IMÁGENES ================= */
-import Amalia21 from "../assets/amalia2.1.png";
-import Amalia22 from "../assets/amalia2.2.png";
-import Amalia23 from "../assets/amalia2.3.png";
-import Amalia24 from "../assets/amalia2.4.png";
-import Amalia25 from "../assets/amalia2.5.png";
-import Amalia26 from "../assets/amalia2.6.png";
-import Amalia27 from "../assets/amalia2.7.png";
-import Amalia28 from "../assets/amalia2.8.png";
+import Amalia21 from "../assets/amalia.png";
+import Amalia22 from "../assets/amalia.png";
+import Amalia23 from "../assets/amalia.png";
+import Amalia24 from "../assets/amalia.png";
+import Amalia25 from "../assets/amalia.png";
+import Amalia26 from "../assets/amalia.png";
+import Amalia27 from "../assets/amalia.png";
+import Amalia28 from "../assets/amalia.png";
 
 const Proyecto2 = () => {
   const [copied, setCopied] = useState(false);

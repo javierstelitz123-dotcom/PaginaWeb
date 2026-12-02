@@ -1,26 +1,115 @@
-import React, { useEffect, useState } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "./Inicio.css";
-import { motion } from "framer-motion";
-import Ciudades from './Ciudades';
-import Confianza from "../components/Confianza";
-import Paraiso from "../assets/Paraiso.png";
-import Soto from "../assets/Soto.png";
-import Amalia from "../assets/amalia2.png";
-
-
+import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faShieldAlt,
-  faCheckCircle,
   faChartLine,
+  faCheckCircle,
   faHeadset,
+  faMapMarkerAlt,
+  faBullseye,
+  faTrophy,
+  faUsers,
+  faBuilding,
+  faAward,
 } from "@fortawesome/free-solid-svg-icons";
+import Ciudades from "./Ciudades";
 
-// =============================================
-// ✅ CONEXIÓN A BACKEND (NO AFECTA TU DISEÑO)
-// =============================================
+// Importación de imágenes generales
+import Paraiso from "../assets/Paraiso.webp";
+import Soto from "../assets/soto1.png";
+import Amalia from "../assets/amalia.png";
+import SolImg from "../assets/vistasol.png";
+import DimherImg from "../assets/Dimher.png";
+
+// IMPORTS PROYECTO 1: EL SAMÁN
+import Saman1 from "../assets/saman1.jpg";
+import Saman2 from "../assets/saman2.png";
+import Saman3 from "../assets/saman3.webp";
+
+// IMPORTS PROYECTO 2: DON SOTO
+import Soto01 from "../assets/soto01.png";
+import Soto1 from "../assets/soto1.png";
+import Soto2 from "../assets/soto2.png";
+
+// IMPORTS PROYECTO 3: DIMHER
+import Dimher0 from "../assets/Dimher0.png";
+import Dimher1 from "../assets/Dimher1.png";
+import Dimher2 from "../assets/Dimher2.png";
+
+import "./Inicio.css";
+
+// Frases a rotar
+const dynamicPhrases = [
+  "transforma terrenos.",
+  "construye futuro.",
+  "desarrolla proyectos.",
+];
+
+// Datos de métricas
+const metricsData = [
+  {
+    id: 1,
+    icon: <FontAwesomeIcon icon={faUsers} size="lg" />,
+    number: "+3K",
+    label: "Clientes Satisfechos",
+    subtext: "Familias e inversionistas que confiaron en nosotros",
+  },
+  {
+    id: 2,
+    icon: <FontAwesomeIcon icon={faBuilding} size="lg" />,
+    number: "+14",
+    label: "Proyectos Completados",
+    subtext: "Desarrollos entregados con los más altos estándares",
+  },
+  {
+    id: 3,
+    icon: <FontAwesomeIcon icon={faAward} size="lg" />,
+    number: "+6",
+    label: "Años de Experiencia",
+    subtext: "Consolidando el futuro inmobiliario en la región",
+  },
+];
+
 const Inicio = () => {
+  // Estado para controlar la rotación de palabras del título
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  useEffect(() => {
+    const phraseInterval = setInterval(() => {
+      setPhraseIndex((prevIndex) => (prevIndex + 1) % dynamicPhrases.length);
+    }, 2800);
+
+    return () => clearInterval(phraseInterval);
+  }, []);
+
+  // Ref para el video en scroll
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          videoElement.play().catch(() => {});
+        } else {
+          videoElement.pause();
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(videoElement);
+
+    return () => {
+      observer.unobserve(videoElement);
+    };
+  }, []);
+
+  // Backend state
   const [inicioData, setInicioData] = useState({
     titulo: "",
     descripcion: "",
@@ -30,15 +119,13 @@ const Inicio = () => {
     fetch("http://localhost:5000/api/inicio")
       .then((res) => res.json())
       .then((data) => {
-        console.log("Datos cargados desde MongoDB:", data); 
-        setInicioData(data); // ⚠️ Datos cargados pero NO usados en el HTML
+        console.log("Datos cargados desde MongoDB:", data);
+        setInicioData(data);
       })
       .catch((err) => console.error("Error cargando INICIO:", err));
   }, []);
 
-  // ⚠️ NO usamos inicioData en el JSX para NO CAMBIAR NADA
-
-  // Proyectos con imágenes locales
+  // Proyectos principales
   const proyectos = [
     {
       title: "Villas el Paraíso",
@@ -57,306 +144,657 @@ const Inicio = () => {
     },
   ];
 
+  // Carruseles
+  const [samanIndex, setSamanIndex] = useState(0);
+  const [amaliaIndex, setAmaliaIndex] = useState(0);
+  const [jadeIndex, setJadeIndex] = useState(0);
+
+  const samanImages = [
+    { src: Saman1, alt: "Estancia El Samán 1" },
+    { src: Saman2, alt: "Estancia El Samán 2" },
+    { src: Saman3, alt: "Estancia El Samán 3" },
+  ];
+
+  const amaliaImages = [
+    { src: Soto01, alt: "Residencial Don Soto 01" },
+    { src: Soto1, alt: "Residencial Don Soto 1" },
+    { src: Soto2, alt: "Residencial Don Soto 2" },
+  ];
+
+  const jadeImages = [
+    { src: Dimher0, alt: "Residencial Dimher 0" },
+    { src: Dimher1, alt: "Residencial Dimher 1" },
+    { src: Dimher2, alt: "Residencial Dimher 2" },
+  ];
+
   return (
     <>
       {/* ================= HERO ================= */}
       <section className="hero">
-        <div className="hero-bg-letras"></div>
-
-        <div className="hero-bg-nombre">
-          <span className="grupo"></span>
-          <span className="dimher"></span>
+        {/* Clip de Video de fondo (Toma aérea de terrenos/real estate) */}
+        <div className="hero-background">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop"
+          >
+            <source
+              src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-rural-town-and-green-fields-40186-large.mp4"
+              type="video/mp4"
+            />
+            Tu navegador no soporta videos HTML5.
+          </video>
         </div>
+
+        {/* Capa degradada suave sobre el video */}
+        <div className="hero-overlay"></div>
 
         <div className="hero-container">
           <motion.div
             className="hero-text"
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.8 }}
           >
-            {/* ⚠️ Mantengo tu texto original (NO dinámico) */}
+            <h1>
+              Encuentra el lugar
+              <br />
+              <span>para construir tu futuro</span>
+            </h1>
+
             <p className="hero-subtitle">
-              Innovamos el mundo inmobiliario con proyectos que combinan <strong>seguridad, rentabilidad y excelencia</strong>.
-        
+              Innovamos el mundo inmobiliario con proyectos que combinan{" "}
+              <strong>seguridad, rentabilidad y excelencia.</strong>
             </p>
 
             <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 300 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="cta-wrapper"
             >
-              <Link to="/nosotros" className="cta-btn">
-                Descubra Más
+              <Link to="/proyectos" className="cta-btn">
+                Ver nuestros proyectos
               </Link>
             </motion.div>
-          </motion.div>
-
-          <motion.div>
-            <div className="floating-card"></div>
           </motion.div>
         </div>
       </section>
 
       {/* ================= POR QUÉ ELEGIRNOS ================= */}
       <section className="why-section">
-        <div className="why-header">
-         
- <div class="why-header">
-  <div class="why-badge">Tu aliado confiable en inversiones inmobiliarias</div>
+        <div className="why-container">
+          <div className="why-header">
+            <h2>
+              ¿Por qué elegir <span className="why-blue">Grupo</span>{" "}
+              <span className="why-orange">Dimher</span>?
+            </h2>
+          </div>
 
-  <h2>
-    ¿Por qué elegir <span class="why-blue">GRUPO</span> <span class="why-orange">DIMHER</span>?
-  </h2>
-</div>
-        </div>
+          <div className="why-grid">
+            <div className="why-card">
+              <div className="icon-wrapper">
+                <FontAwesomeIcon icon={faShieldAlt} className="why-icon" />
+              </div>
+              <h3>Inversión Protegida</h3>
+              <div className="accent-line"></div>
+              <p>
+                Garantizamos la seguridad legal de tu patrimonio. Todos nuestros
+                terrenos cuentan con títulos de propiedad al día.
+              </p>
+            </div>
 
-        <div className="why-grid">
-          <div className="why-card">
-            <FontAwesomeIcon icon={faShieldAlt} className="why-icon" />
-            <h3>Inversión Segura</h3>
-            <p>Tu futuro financiero está protegido.</p>
+            <div className="why-card">
+              <div className="icon-wrapper">
+                <FontAwesomeIcon icon={faChartLine} className="why-icon" />
+              </div>
+              <h3>Alta Plusvalía</h3>
+              <div className="accent-line"></div>
+              <p>
+                Ubicaciones estratégicas seleccionadas minuciosamente para
+                asegurar que el valor de tu inversión crezca constantemente.
+              </p>
+            </div>
+
+            <div className="why-card">
+              <div className="icon-wrapper">
+                <FontAwesomeIcon icon={faCheckCircle} className="why-icon" />
+              </div>
+              <h3>Transparencia Total</h3>
+              <div className="accent-line"></div>
+              <p>
+                Sin letras pequeñas. Te brindamos contratos claros, facilidades de
+                pago adaptadas a tus necesidades y acompañamiento continuo.
+              </p>
+            </div>
+
+            <div className="why-card">
+              <div className="icon-wrapper">
+                <FontAwesomeIcon icon={faHeadset} className="why-icon" />
+              </div>
+              <h3>Asesoría Exclusiva</h3>
+              <div className="accent-line"></div>
+              <p>
+                Un equipo de expertos inmobiliarios dedicado a guiarte en la
+                selección del terreno ideal según tus metas financieras.
+              </p>
+            </div>
           </div>
-          <div className="why-card">
-            <FontAwesomeIcon icon={faCheckCircle} className="why-icon" />
-            <h3>Calidad Garantizada</h3>
-            <p>Terrenos con valor y visión</p>
-          </div>
-          <div className="why-card">
-            <FontAwesomeIcon icon={faChartLine} className="why-icon" />
-            <h3>Compañia transparente</h3>
-            <p>Transparencia para tu tranquilidad.</p>
-          </div>
-          <div className="why-card">
-            <FontAwesomeIcon icon={faHeadset} className="why-icon" />
-            <h3>Soporte</h3>
-            <p>Soporte confiable y rápido.</p>
+
+          {/* PARTE INFERIOR: CONOZCA NUESTRA EMPRESA CON GALERÍA DINÁMICA */}
+          <div className="about-block">
+            <div className="about-container">
+              {/* SECCIÓN SUPERIOR: TÍTULO Y TEXTO */}
+              <div className="about-content">
+                <h2>Conozca nuestra empresa</h2>
+                <div className="accent-line-heading"></div>
+
+                <p className="about-lead">
+                  En <strong>Grupo Dimher</strong> somos especialistas en transformar
+                  metros cuadrados en patrimonios sólidos e inteligentes para familias e
+                  inversionistas.
+                </p>
+
+                <p className="about-text">
+                  Nos enfocamos en el desarrollo y comercialización de terrenos de alta
+                  rentabilidad. Nuestro compromiso trasciende la venta: construimos
+                  relaciones basadas en la confianza, integridad y la búsqueda continua
+                  de proyectos con visiones de futuro sustentables.
+                </p>
+
+                <Link to="/nosotros" className="about-cta-btn">
+                  Más →
+                </Link>
+              </div>
+
+              {/* SECCIÓN INFERIOR: GALERÍA Y LAYOUT DINÁMICO */}
+              <div className="about-gallery-wrapper">
+                {/* ENCABEZADO DESTACADO */}
+                <div className="slider-caption">
+                  <span className="caption-badge">PROYECTOS DESTACADOS</span>
+                  <h3>Proyectos diseñados para perdurar y crear valor.</h3>
+                </div>
+
+                {/* CONTENEDOR PRINCIPAL DINÁMICO */}
+                <div className="dynamic-projects-layout">
+                  {/* ESCALA 1: HERO PANORÁMICO (PROYECTO EL SAMÁN) */}
+                  <div className="project-scale scale-hero">
+                    <div className="slider-wrapper">
+                      <div className="slider-container frame-hero">
+                        {samanImages.map((img, index) => (
+                          <img
+                            key={index}
+                            src={img.src}
+                            alt={img.alt}
+                            className={`about-image ${
+                              index === samanIndex ? "active" : ""
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      {/* PUNTOS DE CONTROL INDEPENDIENTES PARA EL SAMÁN */}
+                      <div className="slider-dots">
+                        {samanImages.map((_, index) => (
+                          <span
+                            key={index}
+                            className={`dot dot-${index} ${
+                              index === samanIndex ? "dot-active" : ""
+                            }`}
+                            onClick={() => setSamanIndex(index)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="project-info-card card-hero">
+                      <span className="project-tag">Elegancia</span>
+                      <h4>PROYECTO ECOLOGICO ESTANCIA EL SAMAN</h4>
+                      <p>
+                        Infraestructura planificada con los más altos estándares urbanísticos.
+                        Garantizamos espacios rodeados de naturaleza con proyección financiera sólida.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* ESCALA 2: DON SOTO (TEXTO IZQ, IMAGEN DER) */}
+                  <div className="project-scale scale-zigzag-1">
+                    <div className="project-info-card">
+                      <span className="project-tag">EXCLUSIVIDAD</span>
+                      <h4>RESIDENCIAL DON SOTO</h4>
+                      <p>
+                        Ubicaciones estratégicas con acceso a vías principales, diseñadas para la construcción
+                        inmediata o inversión a mediano plazo.
+                      </p>
+                    </div>
+
+                    <div className="slider-wrapper">
+                      <div className="slider-container frame-asymmetric-left">
+                        {amaliaImages.map((img, index) => (
+                          <img
+                            key={index}
+                            src={img.src}
+                            alt={img.alt}
+                            className={`about-image ${
+                              index === amaliaIndex ? "active" : ""
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      {/* PUNTOS INDEPENDIENTES DOÑA AMALIA */}
+                      <div className="slider-dots">
+                        {amaliaImages.map((_, index) => (
+                          <span
+                            key={index}
+                            className={`dot dot-${index} ${
+                              index === amaliaIndex ? "dot-active" : ""
+                            }`}
+                            onClick={() => setAmaliaIndex(index)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* ESCALA 3: ZIGZAG DERECHA (IMAGEN IZQ, TEXTO DER) */}
+                  <div className="project-scale scale-zigzag-2">
+                    <div className="slider-wrapper">
+                      <div className="slider-container frame-asymmetric-right">
+                        {jadeImages.map((img, index) => (
+                          <img
+                            key={index}
+                            src={img.src}
+                            alt={img.alt}
+                            className={`about-image ${
+                              index === jadeIndex ? "active" : ""
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      {/* PUNTOS INDEPENDIENTES JADE / SOL */}
+                      <div className="slider-dots">
+                        {jadeImages.map((_, index) => (
+                          <span
+                            key={index}
+                            className={`dot dot-${index} ${
+                              index === jadeIndex ? "dot-active" : ""
+                            }`}
+                            onClick={() => setJadeIndex(index)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="project-info-card">
+                      <span className="project-tag">ENTORNO NATURAL</span>
+                      <h4>RESIDENCIAL DIMHER</h4>
+                      <p>
+                        Áreas verdes protegidas y áreas sociales pensadas para el bienestar familiar
+                        y el retorno continuo de inversión.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-{/* ================= SOBRE NOSOTROS ================= */}
-<section className="sobre-nosotros sobre-fondo">
+      <div className="nosotros-page">
+  
+      
 
-  <div className="sobre-grid">
+      {/* ================= HISTORIA Y EXPANSIÓN A NAGUA ================= */}
+      <section className="historia-section">
+        <div className="historia-container">
+          {/* Bloque 1: Orígenes en Bonao */}
+          <div className="story-hero-block">
+            {/* Header Centrado: Título Dinámico Gigante + Subtítulo justo debajo */}
+            <div className="story-header-center">
+              {/* TÍTULO PRINCIPAL: 'Grupo Dimher' queda estático */}
+              <h3 className="apple-dynamic-title-centered">
+                <span className="static-title-text">Grupo Dimher</span>
 
-    {/* Galería de imágenes estilo portafolio */}
-    <div className="sobre-img-col">
-      <img
-        src="https://grupodimher.com/assets/images/property/gallery/682eba098d7c61747892745.jpg"
-        alt="img1"
-      />
-      <img
-        src="https://grupodimher.com/assets/images/property/gallery/67f8e5d8c943f1744365016.jpg"
-        alt="img2"
-      />
-   <img
-  src={Paraiso}
-  alt="Paraiso"
-/>
+                {/* Exclusivamente este contenedor maneja la animación */}
+                <span className="dynamic-phrase-wrapper">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={dynamicPhrases[phraseIndex]}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -14 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      className="highlight-pastel"
+                    >
+                      {dynamicPhrases[phraseIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </h3>
 
-      <img
-        src="http://localhost:3000/static/media/img2.243d7c75766465000976.jpg"
-        alt="img4"
-      />
-    </div>
+              {/* PÁRRAFO DESCRIPTIVO Y PERSUASIVO */}
+              <p className="hero-subtitle-description">
+                Tu inversión de hoy es la tranquilidad de tu mañana. Descubre la seguridad, plusvalía y respaldo que solo Grupo Dimher tiene para ofrecerte.
+              </p>
+            </div>
 
-    {/* Texto */}
-    <div className="sobre-texto">
-      <h1>Sobre Nosotros</h1>
+            {/* SECCIÓN DESARROLLADA: NUESTROS ORÍGENES (EDITORIAL SPLIT-GRID) */}
+            <div className="origins-block">
+              <div className="origins-header text-center">
+                <span className="story-step-centered">NUESTROS ORÍGENES</span>
+                <div className="origins-divider"></div>
+              </div>
 
-      <p>
-     En Grupo Dimher transformamos la tierra en oportunidades reales de inversión y desarrollo. Somos una empresa
-      inmobiliaria especializada en la urbanización y comercialización de terrenos, 
-     comprometida con crear proyectos que combinan plusvalía, diseño y funcionalidad.
+              <div className="origins-grid">
+                {/* Columna Izquierda: Narrativa e Hitos */}
+                <div className="origins-content">
+                  <p className="origins-lead">
+                    Grupo Dimher comenzó con una visión clara en <strong>Bonao</strong>: transformar parcelas con alto potencial en comunidades planificadas y patrimonios de rentabilidad sostenible.
+                  </p>
 
+                  <blockquote className="origins-quote">
+                    "No vendemos simplemente parcelas; diseñamos el escenario donde las familias dominicanas aseguran su estabilidad y expanden su patrimonio."
+                    <cite>— Filosofía Grupo Dimher</cite>
+                  </blockquote>
 
-      </p>
+                  <p className="origins-text">
+                    Desde nuestras primeras intervenciones con urbanizaciones de referencia como <strong>Villas el Paraíso</strong> y <strong>Residencial Don Soto</strong>, logramos consolidar la confianza de cientos de familias e inversionistas que buscaban transparencia, títulos deslindados y plusvalía continua.
+                  </p>
 
-      <Link to="/nosotros" className="sobre-btn">
-        Conoce más
-      </Link>
-    </div>
+                  {/* Indicadores / Métricas clave */}
+                  <div className="origins-stats-grid">
+                    
+                   <div className="stat-card">
+  <span className="stat-number">+13</span>
+  <span className="stat-title">Proyectos Emblemáticos</span>
+  <span className="stat-desc">Villas el Paraíso & Residencial Don Soto</span>
+</div>
+                   <div className="stat-card">
+  <span className="stat-number">100%</span>
+  <span className="stat-title">Seguridad Jurídica</span>
+  <span className="stat-desc">Títulos deslindados y procesos transparentes</span>
+</div>
+                  </div>
 
-  </div>
-</section>
+                  <div className="origins-actions">
+                  </div>
+                </div>
 
+                {/* Columna Derecha: Mosaico Fotográfico */}
+                <div className="origins-gallery">
+                  {/* Foto Principal */}
+                  <div className="gallery-item item-main">
+                    <img src={DimherImg} alt="Raíces Grupo Dimher en Bonao" />
+                    <span className="gallery-badge">Bonao • Raíces</span>
+                  </div>
 
-
-
-{/* ================= PROYECTOS DESTACADOS ================= */}
-<section className="featured-projects">
-
-  <p className="featured-subtitle">Explora nuestros ultimos proyectos</p>
-
-  <h2 className="featured-title">Explora las ultimas propiedades</h2>
-
-  <div className="projects-grid">
-    {proyectos.map((proyecto, index) => (
-      <motion.div
-        key={index}
-        className="project-card"
-        whileHover={{ scale: 1.05 }}
-        transition={{ duration: 0.3 }}
-      >
-        <img src={proyecto.img} alt={proyecto.title} />
-
-        <div className="project-info">
-          <h3>{proyecto.title}</h3>
-
-          {/* UBICACIÓN + ICONO */}
-          <div className="location-row">
-            <span className="location-icon">📍</span>
-            <span>{proyecto.location}</span>
+                  {/* Sub-grilla con fotos de proyectos históricos */}
+                  <div className="gallery-subgrid">
+                    <div className="gallery-item item-secondary">
+                      <img src={Paraiso} alt="Proyecto Villas el Paraíso" />
+                      <div className="gallery-caption">Residencial Don Bumba</div>
+                    </div>
+                    <div className="gallery-item item-secondary">
+                      <img src={Soto} alt="Proyecto Residencial Don Soto" />
+                      <div className="gallery-caption">Residencial Jade</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* BOTÓN DETALLES */}
-          <Link to={`/proyecto/${index}`} className="btn-detalles">
-            Detalles
+          {/* Bloque 2: La expansión a Nagua y Vista Sol */}
+          <div className="historia-block block-light reverse">
+            <div className="historia-text">
+              <span className="section-subtitle">EXPANSIÓN REGIONAL</span>
+              <h2>Llegada a Nagua: Proyecto Vista Sol</h2>
+              <p>
+                Nuestra visión de crecimiento nos llevó a cruzar las fronteras de Bonao para desembarcar en la próspera ciudad costera de <strong>Nagua</strong>. 
+              </p>
+              <p>
+                Apostando al desarrollo educativo y urbanístico de la zona, desarrollamos <strong>Vista Sol</strong>, nuestro proyecto estrella ubicado estratégicamente <strong>frente al centro universitario de la UASD</strong> en Nagua. Un espacio concebido para ofrecer comodidad, conectividad y una oportunidad de inversión inmejorable tanto para residentes como para la comunidad académica.
+              </p>
+              <div className="tag-ubicacion">
+                <FontAwesomeIcon icon={faMapMarkerAlt} className="tag-icon" />
+                <span>Nagua, Frente a la UASD</span>
+              </div>
+            </div>
+            <div className="historia-img-wrapper organic-shape">
+              <img src={SolImg} alt="Proyecto Vista Sol en Nagua" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+        {/* ================= OBJETIVOS Y LOGROS ================= */}
+        <section className="objetivos-logros-section">
+          <div className="section-header-center">
+            <h2>Metas que nos impulsan y logros que nos respaldan</h2>
+            <div className="accent-line-center"></div>
+          </div>
+
+          <div className="cards-grid">
+            {/* Tarjeta Objetivos */}
+            <div className="info-card card-objetivos">
+              <div className="card-icon-box">
+                <FontAwesomeIcon icon={faBullseye} />
+              </div>
+              <h3>Nuestros Objetivos</h3>
+              <ul>
+                <li>
+                  <strong>Liderazgo Regional:</strong> Expandir nuestra presencia inmobiliaria a más municipios clave de la República Dominicana.
+                </li>
+                <li>
+                  <strong>Desarrollo Sustentable:</strong> Urbanizar respetando los entornos naturales y aportando infraestructura de calidad.
+                </li>
+                <li>
+                  <strong>Accesibilidad Financiera:</strong> Diseñar facilidades de pago transparentes y sin letras pequeñas para cada tipo de cliente.
+                </li>
+              </ul>
+            </div>
+
+            {/* Tarjeta Logros */}
+            <div className="info-card card-logros">
+              <div className="card-icon-box">
+                <FontAwesomeIcon icon={faTrophy} />
+              </div>
+              <h3>Nuestros Logros</h3>
+              <ul>
+                <li>
+                  <strong>+100% Títulos al Día:</strong> Garantía legal completa en todos los solares comercializados en Bonao y Nagua.
+                </li>
+                <li>
+                  <strong>Hito en Nagua:</strong> Consolidación exitosa del proyecto <em>Vista Sol</em> como punto de referencia frente a la UASD.
+                </li>
+                <li>
+                  <strong>Confianza de la Comunidad:</strong> Acompañamiento personalizado y una tasa de satisfacción continua entre nuestros inversionistas.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= CTA FINAL CON EFECTO CRISTAL ================= */}
+        <section className="nosotros-cta">
+          <h2>¿Listo para invertir en tu futuro con Grupo Dimher?</h2>
+          <p>Conoce nuestros proyectos en Bonao y Nagua y descubre nuevas oportunidades para invertir y construir tu futuro.
+</p>
+          <Link to="/proyectos" className="btn-cta-nosotros">
+            Ver Proyectos
           </Link>
+        </section>
+      </div>
 
+      <section className="nosotros-hero">
+          <div className="hero-wave hero-wave-1">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+              <path fill="#f3f4f6" fillOpacity="0.7" d="M0,192L60,181.3C120,171,240,149,360,160C480,171,600,213,720,218.7C840,224,960,192,1080,165.3C1200,139,1320,117,1380,106.7L1440,96L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+            </svg>
+          </div>
+
+          <div className="hero-wave hero-wave-2">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+              <path fill="#e5e7eb" fillOpacity="0.4" d="M0,96L80,128C160,160,320,224,480,213.3C640,203,800,117,960,101.3C1120,85,1280,139,1360,165.3L1440,192L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+            </svg>
+          </div>
+
+          <div className="nosotros-hero-content">
+            <motion.span 
+              className="nosotros-badge"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              GRUPO DIMHER
+            </motion.span>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              Construyendo valor <br />
+              <span>que trasciende</span> 
+            </motion.h1>
+          </div>
+        </section>
+
+ {/* ================= MÉTRICAS ================= */}
+<section className="metrics-section">
+  <div className="metrics-container">
+    <motion.div
+      className="metrics-header"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
+      <span className="metrics-badge">Nuestra trayectoria</span>
+      <h2 className="metrics-title">
+        Nuestro <span>impacto</span> en el sector inmobiliario
+      </h2>
+      <p className="metrics-subtitle">
+        Resultados reales respaldados por compromiso, calidad y confianza en cada entrega.
+      </p>
+    </motion.div>
+
+    <div className="metrics-grid">
+      {/* Métrica 1: Clientes Satisfechos */}
+      <motion.div
+        className="metric-card"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.05 }}
+        whileHover={{ y: -6 }}
+      >
+        <div className="metric-top">
+          <svg
+            className="metric-svg-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <h3 className="metric-number">
+            +3K<span className="metric-dot"></span>
+          </h3>
         </div>
+        <p className="metric-label">Clientes Satisfechos</p>
+        <span className="metric-subtext">
+          Familias e inversionistas que confiaron en nosotros
+        </span>
       </motion.div>
-    ))}
-  </div>
 
-  <div className="btn-container">
-    <Link to="/proyectos" className="btn-ver-mas">
-      Explorar
-    </Link>
-  </div>
-
-</section>
-
-
-
-      {/* ================= CIUDADES ================= */}
-      <section>
-        <Ciudades />
-      </section>
-
-      {/* ================= CONFÍANZA ================= */}
-      <Confianza />
-
-{/* ================= BLOG NEXT-GEN ================= */}
-<section class="blog-modern">
-
- <div class="blog-modern-header">
- <span class="blog-badge">BLOG</span>
-
-  <div class="blog-header-texts">
-    <h2>Últimas Noticias y Consejos Inmobiliarios</h2>
-    <Link to="/blog" class="blog-explore">Explorar →</Link>
-  </div>
-</div>
-
-
-  <div class="blog-cards">
-
-{/* CARD 1 */}
-<article class="blog-card-item">
-  <div class="blog-card-img">
-    <img src="https://www.aguirrebaeza.com/wp-content/uploads/2015/12/5179550_m.jpg" />
-  </div>
-
-  <div class="blog-card-body">
-    <span class="blog-date">15 Noviembre 2025</span>
-
-    <h3>¿Cómo asegurar una inversión inteligente mediante el análisis del terreno?</h3>
-
-    <p>
-      El análisis de terrenos es el proceso de evaluación integral de una propiedad antes de su adquisición, considerando aspectos físicos, legales y de viabilidad técnica.
-    </p>
-
-    <Link
-      to="/blog?categoria=analisis-terrenos&id=1"
-      className="blog-read-more"
-    >
-      Leer más
-    </Link>
-  </div>
-</article>
-
-
-    {/* CARD 2 */}
-<article class="blog-card-item">
-  <div class="blog-card-img">
-    <img src="https://bedu-staging-assets.s3.us-west-2.amazonaws.com/ULA/derecho_laboral_h_ef7a9884f1.jpg" />
-  </div>
-
-  <div class="blog-card-body">
-    <span class="blog-date">12 Noviembre 2025</span>
-
-    <h3>Normativas clave que rigen el desarrollo inmobiliario en República Dominicana</h3>
-
-    <p>
-      En República Dominicana, desarrollar terrenos no es solo planificar calles, levantar infraestructura y vender lotes.
-    </p>
-
-    <Link
-      to="/blog?categoria=leyes-regulaciones&id=2"
-      className="blog-read-more"
-    >
-      Leer más
-    </Link>
-  </div>
-</article>
-
-{/* CARD 3 */}
-<article class="blog-card-item">
-  <div class="blog-card-img">
-    <img src="https://media.licdn.com/dms/image/v2/D4D12AQHxvhpu2kGoCA/article-cover_image-shrink_720_1280/B4DZkWbKByHYAM-/0/1757017846744?e=2147483647&v=beta&t=15UnuwXVIxvSCdaH0P_WmujlbnAKOPSlAHPaUTI7HGQ" />
-  </div>
-
-  <div class="blog-card-body">
-    <span class="blog-date">10 Noviembre 2025</span>
-
-    <h3>¿Cómo la visión estratégica impulsa la comercialización efectiva de lotes?</h3>
-
-    <p>
-      Cuando hablamos de comercialización de lotes, no se trata solo de vender terrenos; se trata de aplicar estrategias inteligentes que permitan mover inventario rápido y posicionar el proyecto.
-    </p>
-
-    <Link
-      to="/blog?categoria=comercializacion-lotes&id=3"
-      className="blog-read-more"
-    >
-      Leer más
-    </Link>
-  </div>
-</article>
-
-  </div>
-</section>
-
-
-
-
-
-
-      {/* ================= MÉTRICAS ================= */}
-      <section className="metrics-section">
-        <h2 className="metrics-title">
-          Nuestro <span>Impacto</span> en el Sector Inmobiliario
-        </h2>
-
-        <div className="metrics-grid">
-          <motion.div className="metric-card" whileHover={{ scale: 1.05 }}>
-            <h3>+3K</h3>
-            <p>Clientes Satisfechos</p>
-          </motion.div>
-
-          <motion.div className="metric-card" whileHover={{ scale: 1.05 }}>
-            <h3>+14</h3>
-            <p>Proyectos Completados</p>
-          </motion.div>
-
-          <motion.div className="metric-card" whileHover={{ scale: 1.05 }}>
-            <h3>+6</h3>
-            <p>Años de Experiencia</p>
-          </motion.div>
+      {/* Métrica 2: Proyectos Completados */}
+      <motion.div
+        className="metric-card"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        whileHover={{ y: -6 }}
+      >
+        <div className="metric-top">
+          <svg
+            className="metric-svg-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <path d="M9 22v-4h6v4" />
+            <path d="M8 6h.01" />
+            <path d="M16 6h.01" />
+            <path d="M12 6h.01" />
+            <path d="M12 10h.01" />
+            <path d="M12 14h.01" />
+            <path d="M16 10h.01" />
+            <path d="M16 14h.01" />
+            <path d="M8 10h.01" />
+            <path d="M8 14h.01" />
+          </svg>
+          <h3 className="metric-number">
+            +14<span className="metric-dot"></span>
+          </h3>
         </div>
-      </section>
+        <p className="metric-label">Proyectos Completados</p>
+        <span className="metric-subtext">
+          Desarrollos entregados con los más altos estándares
+        </span>
+      </motion.div>
+
+      {/* Métrica 3: Años de Experiencia */}
+      <motion.div
+        className="metric-card"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.25 }}
+        whileHover={{ y: -6 }}
+      >
+        <div className="metric-top">
+          <svg
+            className="metric-svg-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="6" />
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+          </svg>
+          <h3 className="metric-number">
+            +6<span className="metric-dot"></span>
+          </h3>
+        </div>
+        <p className="metric-label">Años de Experiencia</p>
+        <span className="metric-subtext">
+          Consolidando el futuro inmobiliario en la región
+        </span>
+      </motion.div>
+    </div>
+  </div>
+</section>
     </>
   );
 };

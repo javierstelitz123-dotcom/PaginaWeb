@@ -1,267 +1,553 @@
 .nosotros-page {
   font-family: "Poppins", sans-serif;
-
+  color: #1f2937;
+  background-color: #f3f4f6;
+  overflow-x: hidden;
 }
-.banner-nosotros {
-  position: relative;
-  height: 400px;  
-  background-image: url('../assets/grupo.jpg');
-  background-size: cover;       /* 🔥 zoom controlado */
-  background-position: center;  /* 🔥 centrada */
-  background-repeat: no-repeat;
+
+/* Fondos alternados: gris y blanco, sin naranja */
+.bg-gris {
+  background-color: #f3f4f6;
+}
+
+.bg-gris-suave {
+  background-color: #e9ecf0;
+}
+
+.bg-blanco {
+  background-color: #ffffff;
+}
+
+.ancho-general {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ancho-angosto {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================= INICIO / HERO (SOLO TEXTO, AMPLIO Y BIEN DESPEGADO) ================= */
+.nosotros-hero {
+  background-color: #f3f4f6;
+  padding: 132px 36px 115px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nosotros-hero-solo-texto {
+  max-width: 1020px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.nosotros-etiqueta-superior {
+  display: inline-block;
+  margin-top: 70px;
+  margin-bottom: 26px;
+  padding: 12px 26px;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #374151;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+}
+
+.nosotros-hero-solo-texto h1 {
+  font-size: 3.9rem;
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  color: #111827;
+  margin: 0 0 28px;
+}
+
+.nosotros-hero-lead {
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #4b5563;
+  margin: 0 auto 42px;
+  max-width: 900px;
+}
+
+.nosotros-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nosotros-hero-solo-texto .nosotros-hero-actions {
+  justify-content: center;
+}
+
+.btn-sobrio-oscuro {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #1f2937;
+  color: #ffffff;
+  font-size: 1.65rem;
+  font-weight: 400;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-sobrio-oscuro:hover {
+  background-color: #111827;
+  transform: translateY(-2px);
+}
+
+.btn-sobrio-claro {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-size: 1.65rem;
+  font-weight: 400;
+  padding: 16px 30px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-sobrio-claro:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-2px);
+}
+
+/* ================= ETIQUETAS Y ENCABEZADOS ================= */
+.etiqueta-seccion {
+  display: inline-block;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: #4b5563;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+}
+
+.encabezado-seccion {
+  max-width: 920px;
+  margin-bottom: 58px;
+}
+
+.encabezado-seccion h2 {
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #111827;
+  margin: 0 0 18px;
+}
+
+.encabezado-seccion p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.78;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* ================= ZIGZAG HACIA ABAJO (TEXTO GRANDE + IMÁGENES GRANDES) ================= */
+.zigzag-section {
+  padding: 112px 36px;
+}
+
+.zigzag-container {
+  max-width: 1460px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  color: black;
-  text-align: center;
-  padding-top: 10px;
-  background-color: white;
+  gap: 118px;
 }
 
-
-.banner-nosotros .overlay {
-  display: none; /* quitar overlay negro */
-}
-.empresa-nombre {
-  font-size: 2rem; /* más grande */
-  font-weight: 700;
-  z-index: 1;
-  margin-bottom: 2px;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
-}
-
-.banner-nosotros h1 {
-  font-size: 3.9rem; /* tu tamaño actual */
-  z-index: 2; /* que quede encima de la imagen */
-  position: relative;
-  color: black;
-}
-
-.banner-nosotros span {
-  color: #f15a24; /* Naranja solo para spans que NO tengan clase .grupo-azul */
-}
-
-/* Prioridad para Grupo azul */
-.grupo-azul {
-  color: #1D3557 !important; /* Azul oscuro */
-}
-
-
-
-
-.banner-nosotros p {
-  z-index: 1;
-  font-size: 1.5rem; /* más grande */
-  margin-top: 1px;
-  color: black;
-  background-color: rgba(255, 255, 255, 0.425);
-}
-
-
-.descripcion {
-  position: relative;
-  padding: 80px 20px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #d0e7ff 0%, #ffffff 100%);
-}
-
-/* Animación de burbujas */
-.descripcion-bg-animation {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Burbujas grandes y coloridas */
-.descripcion-bg-animation span {
-  position: absolute;
-  bottom: -100px;
-  border-radius: 50%;
-  animation: float 15s linear infinite;
-  opacity: 0.6;
-}
-
-/* Ejemplo de burbujas con colores más claros para resaltar sobre azul claro */
-.descripcion-bg-animation span:nth-child(1) { left: 5%; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.6); animation-duration: 12s; }
-.descripcion-bg-animation span:nth-child(2) { left: 20%; width: 50px; height: 50px; background: rgba(173, 216, 230, 0.5); animation-duration: 14s; animation-delay: 2s; }
-.descripcion-bg-animation span:nth-child(3) { left: 35%; width: 35px; height: 35px; background: rgba(135, 206, 250, 0.5); animation-duration: 16s; animation-delay: 1s; }
-.descripcion-bg-animation span:nth-child(4) { left: 50%; width: 60px; height: 60px; background: rgba(224, 255, 255, 0.5); animation-duration: 18s; animation-delay: 3s; }
-.descripcion-bg-animation span:nth-child(5) { left: 65%; width: 45px; height: 45px; background: rgba(173, 216, 230, 0.5); animation-duration: 20s; animation-delay: 2s; }
-.descripcion-bg-animation span:nth-child(6) { left: 80%; width: 50px; height: 50px; background: rgba(224, 255, 255, 0.5); animation-duration: 15s; animation-delay: 4s; }
-.descripcion-bg-animation span:nth-child(7) { left: 90%; width: 30px; height: 30px; background: rgba(135, 206, 250, 0.5); animation-duration: 17s; animation-delay: 1s; }
-.descripcion-bg-animation span:nth-child(8) { left: 75%; width: 55px; height: 55px; background: rgba(173, 216, 230, 0.5); animation-duration: 19s; animation-delay: 3s; }
-
-/* Animación flotante */
-@keyframes float {
-  0% { transform: translateY(0) scale(0.8); opacity: 0; }
-  50% { opacity: 0.6; }
-  100% { transform: translateY(-600px) scale(1); opacity: 0; }
-}
-
-/* Contenedor del contenido sobre la animación */
-.descripcion .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* Fondo azul clarito extendido hasta Misión, Visión y Valores */
-.mvv-section {
-  background: linear-gradient(180deg, #d0e7ff 0%, #ffffff 100%);
-  padding: 100px 20px;
-}
-
-
-
-/* Aseguramos que el contenido esté por encima */
-.descripcion .container {
-  position: relative;
-  z-index: 1;
-}
-
-
-/* Aseguramos que el contenido esté por encima de la animación */
-.descripcion .container {
-  position: relative;
-  z-index: 1;
-}
-.descripcion .container {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.descripcion h2 {
-  font-size: 2.5rem; /* un poquito más grande que antes */
-  margin-bottom: 25px;
-  color: black;
-
-}
-.descripcion p {
-  font-size: 1.5rem; /* más grande que antes (era 1.1rem) */
-  color: #333;
-  line-height: 1.8; /* un poco más espacioso */
-  margin-bottom: 17px;
-}
-
-/* Misión, Visión, Valores - Versión moderna con efecto 3D */
-.mvv-section {
-  background: linear-gradient(180deg, #f9f9f9 0%, #ffffff 100%);
-  padding: 100px 20px;
-  display: flex;
-  justify-content: center;
-}
-
-.mvv-container {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.mvv-card {
-  background: linear-gradient(145deg, #ffffff, #f0f0f0);
-  border-radius: 18px;
-  padding: 40px 30px;
-  flex: 1;
-  min-width: 280px;
-  max-width: 340px;
-  text-align: center;
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.08),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.05);
-  transform: perspective(800px) rotateX(0deg) rotateY(0deg);
-  transition: all 0.4s ease-in-out;
-  cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.mvv-card:hover {
-  transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-8px);
-  box-shadow:
-    0 20px 30px rgba(0, 0, 0, 0.15),
-    inset 0 -6px 15px rgba(0, 0, 0, 0.05);
-}
-
-.mvv-icon {
-  font-size: 3.6rem;
-  color:#f15a24 ;
-  margin-bottom: 15px;
-
-
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0px 4px 6px rgba(0,0,0,0.15);
-}
-
-.mvv-card h3 {
-  font-size: 1.7rem;
-  color: black;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.mvv-card p {
-  color: black;
-  font-size: 1.4rem;
-  line-height: 1.8;
-}
-
-/* Animación al hacer hover */
-.mvv-card:hover .mvv-icon {
-  transform: scale(1.1);
-  transition: transform 0.3s ease;
-}
-
-
-/* Estadísticas */
-.stats-section {
-  color: black;
-    font-size: 1.5rem;
-  padding: 90px 30px;
-  text-align: center;
-   background: linear-gradient(145deg, #ffffff);
-}
-
-.stats-container {
-  display: flex;
-  justify-content: center;
+.zigzag-fila {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
   gap: 80px;
-  flex-wrap: wrap;
+  align-items: center;
 }
 
-.stat-card {
+.zigzag-texto {
+  min-width: 0;
+}
+
+.zigzag-texto h2 {
+  font-size: 3.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #111827;
+  margin: 20px 0 26px;
+}
+
+.zigzag-texto p {
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+  color: #374151;
+  margin: 0 0 22px;
+}
+
+.zigzag-imagen img {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.07);
+}
+
+/* ================= CARDS AMPLIAS Y DELICADAS ================= */
+.cards-section {
+  padding: 120px 36px;
+}
+
+/* 2 columnas bien anchas para que cada card tenga amplitud real */
+.cards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-bottom: 36px;
+}
+
+.card-delicada {
+  background-color: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 46px 42px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.card-delicada:hover {
+  background-color: #f3f4f6;
+  transform: translateY(-4px);
+}
+
+.card-icono-suave {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.9rem;
+  margin-bottom: 22px;
+}
+
+/* Tonos pastel delicados para los iconos de Urbanización */
+.card-icono-suave.icono-dorado {
+  background-color: #fbf5e6;
+  border-color: #ebd9ad;
+  color: #b5892e;
+}
+
+.card-icono-suave.icono-pizarra {
+  background-color: #eef1f5;
+  border-color: #d7dee8;
+  color: #526071;
+}
+
+.card-icono-suave.icono-agua {
+  background-color: #eaf5fa;
+  border-color: #cce5f2;
+  color: #4689ad;
+}
+
+.card-icono-suave.icono-verde {
+  background-color: #ebf6ef;
+  border-color: #cde8d7;
+  color: #4b8f68;
+}
+
+.card-delicada h3 {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #111827;
+  margin: 0 0 14px;
+}
+
+.card-delicada p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.78;
+  color: #4b5563;
+  margin: 0;
+}
+
+.card-amplia {
+  padding: 48px 42px;
+}
+
+.card-valores-completa {
+  padding: 46px 42px;
+}
+
+.valores-card-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.valores-card-cabecera .card-icono-suave {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.valores-grid-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Más ancho para cada tarjeta de valor */
+  gap: 24px;
+}
+.valor-card-detalle {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.valor-card-detalle strong {
+  font-size: 1.95rem; /* Título del valor más grande */
+  font-weight: 500;
+  color: #111827;
+}
+
+.valor-card-detalle span {
+  font-size: 1.65rem; /* Descripción del valor más grande */
+  font-weight: 400;
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+/* ================= TRAYECTORIA SECUENCIAL (TEXTO FLUIDO) ================= */
+.trayectoria-section {
+  padding: 110px 36px;
+}
+
+.trayectoria-secuencia {
+  display: flex;
+  flex-direction: column;
+}
+
+.trayectoria-paso {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 40px 0;
+  border-top: 1px solid #d1d5db;
+}
+
+.trayectoria-paso:last-child {
+  border-bottom: 1px solid #d1d5db;
+}
+
+/* 01 - Dorado / Champán pastel */
+.trayectoria-paso:nth-child(1) .paso-indice {
+  background-color: #fbf5e6;
+  border-color: #ebd9ad;
+  color: #b5892e;
+}
+
+/* 02 - Celeste / Agua pastel */
+.trayectoria-paso:nth-child(2) .paso-indice {
+  background-color: #eaf5fa;
+  border-color: #cce5f2;
+  color: #4689ad;
+}
+
+/* 03 - Verde salvia pastel */
+.trayectoria-paso:nth-child(3) .paso-indice {
+  background-color: #ebf6ef;
+  border-color: #cde8d7;
+  color: #4b8f68;
+}
+
+/* 04 - Lavanda / Lila grisáceo pastel */
+.trayectoria-paso:nth-child(4) .paso-indice {
+  background-color: #f2effa;
+  border-color: #dcd4f0;
+  color: #7464a6;
+}
+
+.paso-indice {
+  font-size: 2.1rem;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+
+.paso-etapa {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.paso-contenido h3 {
+  font-size: 2.15rem;
+  font-weight: 500;
+  color: #111827;
+  margin: 0 0 12px;
+}
+
+.paso-contenido p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.82;
+  color: #374151;
+  margin: 0;
+}
+
+/* ================= CIFRAS ABIERTAS ================= */
+.cifras-abiertas-section {
+  padding: 105px 36px;
+}
+
+.cifras-fila {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
   text-align: center;
 }
 
-.stat-icon {
-  font-size: 3.3rem;
-  color: #f15a24 ;
-  margin-bottom: 20px;
+.cifra-icono {
+  font-size: 2.6rem;
+  color: #374151;
+  margin-bottom: 18px;
 }
 
-.stat-card h3 {
-  font-size: 2.2rem;
-  margin: 10px 0;
+.cifra-item h3 {
+  font-size: 4.2rem;
+  font-weight: 400;
+  color: #111827;
+  margin: 0 0 12px;
+  line-height: 1;
 }
 
-/* Responsive */
+.cifra-item p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* ================= CIERRE FINAL LIMPIO ================= */
+.cierre-sobrio-section {
+  padding: 110px 36px 120px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.cierre-sobrio-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cierre-sobrio-inner h2 {
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #111827;
+  margin: 0 0 22px;
+}
+
+.cierre-sobrio-inner p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #4b5563;
+  margin: 0 auto 38px;
+  max-width: 800px;
+}
+
+.cierre-botones-centrados {
+  justify-content: center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .zigzag-fila {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .zigzag-invertida .zigzag-imagen {
+    order: 2;
+  }
+
+  .zigzag-invertida .zigzag-texto {
+    order: 1;
+  }
+
+  .zigzag-imagen img {
+    height: 380px;
+  }
+}
+
 @media (max-width: 768px) {
-  .banner-nosotros h1 {
+  .nosotros-hero {
+    padding: 108px 20px 76px;
+  }
+
+  .nosotros-hero-solo-texto h1 {
+    font-size: 2.5rem;
+  }
+
+  .nosotros-hero-lead,
+  .zigzag-texto p,
+  .encabezado-seccion p,
+  .paso-contenido p,
+  .cierre-sobrio-inner p,
+  .card-delicada p {
+    font-size: 1.45rem;
+  }
+
+  .zigzag-texto h2,
+  .encabezado-seccion h2,
+  .cierre-sobrio-inner h2 {
     font-size: 2.2rem;
   }
-  .descripcion h2 {
-    font-size: 1.6rem;
+
+  .cards-grid-4,
+  .cards-grid-2,
+  .cifras-fila {
+    grid-template-columns: 1fr;
   }
-  .stats-container {
+
+  .valores-card-cabecera {
     flex-direction: column;
-    gap: 30px;
+    align-items: flex-start;
+  }
+
+  .trayectoria-paso {
+    flex-direction: column;
+    gap: 14px;
   }
 }

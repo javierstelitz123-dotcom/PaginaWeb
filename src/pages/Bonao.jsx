@@ -3,12 +3,12 @@ import { FaMapMarkerAlt, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import "./Bonao.css";
 
-import Vistasol from "../assets/Vistasol.jpg";
+import Vistasol from "../assets/vistasol.png";
 import Dimher from "../assets/Dimher.png";
-import Paraiso from "../assets/Paraiso.png";
-import Amalia2 from "../assets/amalia2.png";
-import Soto from "../assets/Soto.png";
-import Bumba from "../assets/Bumba.png";
+import Paraiso from "../assets/Paraiso.webp";
+import Amalia2 from "../assets/amalia.png";
+import Soto from "../assets/soto1.png";
+import Bumba from "../assets/Bumba.webp";
 import Amalia from "../assets/amalia.png";
 import Alamos from "../assets/Alamos.png";
 

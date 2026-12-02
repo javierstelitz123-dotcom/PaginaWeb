@@ -22,7 +22,7 @@ import Alamos8 from "../assets/alamos8.png";
 import Alamos9 from "../assets/alamos9.png";
 import Alamos10 from "../assets/alamos10.png";
 import Alamos11 from "../assets/alamos11.png";
-import Alamos12 from "../assets/alamos12.png";
+
 
 const Proyecto7 = () => {
   const [copied, setCopied] = useState(false);
@@ -43,7 +43,7 @@ const Proyecto7 = () => {
     Alamos9,
     Alamos10,
     Alamos11,
-    Alamos12,
+   
   ];
 
 

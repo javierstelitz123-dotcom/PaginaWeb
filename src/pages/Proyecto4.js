@@ -10,9 +10,7 @@ import {
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 /* ================= IMÁGENES ================= */
-import Amalia1 from "../assets/amalia1.png";
-import Amalia02 from "../assets/amalia02.png";
-import Amalia3 from "../assets/amalia3.png";
+import Amalia1 from "../assets/amalia.png";
 
 const Proyecto4 = () => {
   const [copied, setCopied] = useState(false);
@@ -25,8 +23,6 @@ const Proyecto4 = () => {
 /* ================= GALERÍA ================= */
   const imagenes = [
     Amalia1,
-    Amalia02,
-    Amalia3,
   ];
   const [imagenActual, setImagenActual] = useState(0);
 
